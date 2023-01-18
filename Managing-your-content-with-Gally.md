@@ -2,6 +2,33 @@
 
 Gally is **tailored for E-Commerce** and is able to deal out-of-the-box with the most commonly used concepts in the E-Commerce world : **products** and **categories**.
 
+### Authentication
+
+First of all, all the *write* operations will require you to be authenticated. 
+
+You should have created an admin user during the setup of your project, that's the account you can use to operate with the API.
+
+To authenticate your API calls, you have to use the **authentication_token** API : 
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/authentication_token</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>{
+  "email": "admin@example.com",
+  "password": "apassword"
+}</pre></td></tr> 
+<tr><td>Response</td><td>The auth token</td></tr>
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
+
+This auth token has then to be injected as a **Bearer:AUTH_TOKEN** in the "Authorization" header in all your subsequent API calls.
+
 ### Define your catalogs
 
 In Gally, a **Catalog** is the representation of a _scope_ of your E-Commerce website.
