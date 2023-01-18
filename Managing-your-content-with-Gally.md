@@ -122,8 +122,8 @@ Here is an example table of how your data should be structured per each type :
 
 <table>
 <th>Source Field Type</th><th>Data</th>
-<tr><td>text</td><td>"Nike red Shoes"</td></tr>
-<tr><td>keyword</td><td>"075d8b8"</td></tr>
+<tr><td>text</td><td>name:"Nike red Shoes"</td></tr>
+<tr><td>keyword</td><td>my_identifier:"075d8b8"</td></tr>
 <tr><td>select</td><td></td></tr>
 <tr><td>int</td><td></td></tr>
 <tr><td>boolean</td><td></td></tr>
