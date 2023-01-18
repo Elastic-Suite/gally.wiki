@@ -1,4 +1,6 @@
-# Managing E-Commerce Content (catalogs, products and categories).
+# Managing E-Commerce Content
+
+Gally is **tailored for E-Commerce** and is able to deal out-of-the-box with the most commonly used concepts in the E-Commerce world : **products** and **categories**.
 
 ## Create your catalogs
 
