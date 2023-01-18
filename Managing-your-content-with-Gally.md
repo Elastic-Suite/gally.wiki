@@ -22,6 +22,7 @@ To create your catalog(s), you have to use the Catalog API. The catalog creation
   "code": "shoes_com",
   "name": "Shoes Shop",
 }</pre></td></tr> 
+<tr><td>Response</td><td>The created catalog, with IRI for later use</td></tr>
 </table>
 </details>
 
@@ -59,6 +60,7 @@ To create your localized catalog(s), you have to use the LocalizedCatalog API. T
   "isDefault": true,
   "catalog": "shoes_com"
 }</pre></td></tr> 
+<tr><td>Response</td><td>The created localized catalog, with IRI for later use</td></tr>
 </table>
 </details>
 
@@ -126,6 +128,7 @@ To create source fields, you have to use the SourceFields API :
   "isSpellchecked": true, // Not mandatory
   "metadata": "product"
 }</pre></td></tr> 
+<tr><td>Response</td><td>The created source field, with IRI for later use</td></tr>
 </table>
 </details>
 
@@ -162,10 +165,11 @@ You have to do so with the SourceFieldLabel API.
 <tr><td>URL</td><td>/source_field_labels</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
 <tr><td>Body</td><td><pre>{
-  "sourceField": "material",          // The code of the source field
+  "sourceField": "/source_fields/4",  // The IRI of the "material" source field
   "localizedCatalog": "shoes_com_fr", // The localized catalog to target
   "label": "Matière"                  // The translated label
 }</pre></td></tr> 
+<tr><td>Response</td><td>The created source field label, with IRI for later use</td></tr>
 </table>
 </details>
 
@@ -173,6 +177,58 @@ You have to do so with the SourceFieldLabel API.
 
 </details>
 
+#### Create source fields options (for "select" source fields)
+
+For your source fields that are of type "select", it means they are option-based. You then need to inform Gally what are the options of each field.
+
+Eg : "Material" could have the following options : "Cotton","Wool","Leather"...
+
+You have to do so with the SourceFieldOption API.
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/source_field_options</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>{
+  "code": "material_cotton",          // Unique identifier of the option
+  "sourceField": "/source_fields/4",  // The IRI of the "material" source field
+  "position": 0,                      // The position of this option within all the options
+  "defaultLabel": "Cotton"            // The default label of this option
+}</pre></td></tr> 
+<tr><td>Response</td><td>The created option, with IRI for later use</td></tr>
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
+
+#### Create source fields options labels (for "select" source fields, when using several locales)
+
+If you are having several locales (Eg. fr_FR and en_US), you'll have to tell Gally how a source field option label should be translated for a given catalog.
+
+Eg : "Leather" value of the "Material" Source Field should be "Cuir" when browsing a french localized catalog.
+
+You have to do so with the SourceFieldOptionLabel API.
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/source_field_options_labels</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>{
+  "sourceFieldOption": "/source_field_options/4", // IRI of the option created previously
+  "localizedCatalog": "localized_catalogs/1",     // IRI of the localized catalog the option belongs to
+  "label": "Cuir"                                 // The translated label
+}</pre></td></tr> 
+<tr><td>Response</td><td>The created option label, with IRI for later use</td></tr>
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
 
 ### Sync your catalog data
 
