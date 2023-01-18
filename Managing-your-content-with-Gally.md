@@ -200,7 +200,10 @@ You can get the current live index by calling the indices API :
 
 The index (or indices) that has **status:live** and **entityType:product** are the ones that you want to index your modified data into.
 
+##### Bulk your updated data
+
 Just call the bulk API to those indices with the updated data.
+
 
 ### Using the API to search for products
 
