@@ -66,6 +66,142 @@ The good news is, you don't have to bother with Elasticsearch complicated field 
 
 ### Sync your catalog data
 
+Once your catalogs, localized catalogs, and source fields have been defined, you can send your data to Gally to get them indexed into Elasticsearch.
+
+#### Creating your index
+
+To do so, you first have to ask for creating a new index : 
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/indices</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>{
+  "entityType": "string",
+  "localizedCatalog": "string"
+}</pre></td></tr> 
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
+
+This method will give you the newly created index identifier.
+
+#### Bulk your data
+
+Then, bulk your data into this newly created index : 
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/index_documents</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>{
+  "indexName": "string",
+  "documents": [
+    "string"
+  ]
+}</pre></td></tr> 
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
+
+The bulk Api is intended to be used with batches of items. You'll probably be willing to call it in a loop that is parsing your whole catalog and call it as much time as needed.
+
+#### Install the index
+
+When you are done with bulks, you can finish the installation of your index : 
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/indices/install/{name}</td></tr>
+<tr><td>Method</td><td>PUT</td></tr>
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
+
+And then, refresh it : 
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/indices/refresh/{name}</td></tr>
+<tr><td>Method</td><td>PUT</td></tr>
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
+
+
+#### Differential indexing
+
+You may not want to re-create a new index and process all your content when something has changed by your side. That's where differential indexing will help you.
+
+If you have some data that has changed recently (Eg : a product has been edited), here's how you want to proceed : 
+
+##### Get the current "live" index
+
+You can get the current live index by calling the indices API : 
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/indices</td></tr>
+<tr><td>Method</td><td>GET</td></tr>
+<tr><td>Response</td><td><pre>  "hydra:member": [
+    {
+      "@id": "/indices/gally_en_fr_product_20230112_152027",
+      "@type": "Index",
+      "name": "gally_en_fr_product_20230112_152027",
+      "aliases": [
+        ".catalog_11",
+        ".entity_product",
+        "gally_en_fr_product"
+      ],
+      "docsCount": 0,
+      "size": "226b",
+      "entityType": "product",
+      "localizedCatalog": "/localized_catalogs/11",
+      "status": "live"
+    },
+    {
+      "@id": "/indices/gally_fr_fr_product_20230112_152026",
+      "@type": "Index",
+      "name": "gally_fr_fr_product_20230112_152026",
+      "aliases": [
+        ".catalog_9",
+        ".entity_product",
+        "gally_fr_fr_product"
+      ],
+      "docsCount": 1703,
+      "size": "1mb",
+      "entityType": "product",
+      "localizedCatalog": "/localized_catalogs/9",
+      "status": "live"
+    },.... </pre></td></tr>
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
+
+The index (or indices) that has **status:live** and **entityType:product** are the ones that you want to index your modified data into.
+
+Just call the bulk API to those indices with the updated data.
+
 ### Using the API to search for products
 
 ## Managing additional content
