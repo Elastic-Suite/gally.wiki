@@ -261,6 +261,10 @@ You have to do so with the SourceFieldOptionLabel API.
 
 Once your catalogs, localized catalogs, and source fields have been defined, you can send your data to Gally to get them indexed into Elasticsearch.
 
+You will have to do this for **at least 2 entity types : "product" and "category"**. That's the minimum requirement to have a functional back-office in Gally.
+
+This means that you have to repeat the following process twice.
+
 #### Creating your index
 
 To do so, you first have to ask for creating a new index : 
