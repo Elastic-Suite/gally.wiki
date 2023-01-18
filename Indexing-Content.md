@@ -10,7 +10,7 @@ Gally is **tailored for E-Commerce** and is able to deal out-of-the-box with the
 
 ### Sync your catalog data
 
-### Using the API to search for products
+### Using the API to search for products
 
 ## Managing additional content
 
