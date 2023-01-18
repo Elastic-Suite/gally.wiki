@@ -387,6 +387,139 @@ Here is an example table of how your data should be structured per each type :
 <tr><td>image</td><td><pre>"image": "\/v\/t\/vt04-mt_main.jpg"</pre></td></tr>
 </table>
 
+
+<details><summary>Example of a full document being sent through a bulk</summary>
+
+```json
+{
+	"entity_id": "1104",
+	"attribute_set_id": "11",
+	"type_id": "configurable",
+	"sku": "VT04",
+	"has_options": false,
+	"required_options": false,
+	"created_at": "2022-09-07 14:57:19",
+	"updated_at": "2022-09-07 14:57:19",
+	"visibility": {
+		"value": "4",
+		"label": "Catalog, Search"
+	},
+	"price": [{
+		"price": 88,
+		"original_price": 88,
+		"group_id": 0,
+		"is_discounted": false
+	}, {
+		"price": 88,
+		"original_price": 88,
+		"group_id": 1,
+		"is_discounted": false
+	}, {
+		"price": 88,
+		"original_price": 88,
+		"group_id": 2,
+		"is_discounted": false
+	}, {
+		"price": 88,
+		"original_price": 88,
+		"group_id": 3,
+		"is_discounted": false
+	}],
+	"indexed_attributes": ["price", "name", "url_key", "description", "fashion_material", "fashion_style", "status", "tax_class_id", "fashion_color", "fashion_size", "has_video"],
+	"category": [{
+		"is_virtual": "false",
+		"category_uid": "Mg==",
+		"id": "cat_2"
+	}, {
+		"is_virtual": "false",
+		"name": "Tops",
+		"category_uid": "OA==",
+		"id": "cat_8"
+	}, {
+		"is_parent": true,
+		"is_virtual": "false",
+		"name": "Blouses & Shirts",
+		"category_uid": "OQ==",
+		"id": "cat_9"
+	}],
+	"name": ["Anna Draped Top"],
+	"url_key": ["anna-draped-top"],
+	"description": ["<p>The Anna Draped Top hangs beautifully in the all the right places. The soft, sheer material offers graceful lines and seamless movement. Back lace detail and tie at the neckline complete the look.  <\/p><p>Features:<\/p><ul><li>Draped neckline<\/li><li>Capped sleeves<\/li><li>Hits at the hips<\/li><li>Lace detail back &amp; tie neckline<\/li><li>Hand wash, line dry<\/li><\/ul>"],
+	"fashion_material": [{
+		"value": "47",
+		"label": "Cotton"
+	}, {
+		"value": "56",
+		"label": "Viscose"
+	}],
+	"fashion_style": [{
+		"value": "62",
+		"label": "Short Sleeve"
+	}, {
+		"value": "72",
+		"label": "Crew"
+	}],
+	"status": [{
+		"value": 1,
+		"label": "Enabled"
+	}],
+	"tax_class_id": [{
+		"value": 2,
+		"label": "Taxable Goods"
+	}],
+	"fashion_color": [{
+		"value": 5,
+		"label": "Gold"
+	}, {
+		"value": 25,
+		"label": "Rain"
+	}, {
+		"value": 26,
+		"label": "Mint"
+	}, {
+		"value": 24,
+		"label": "Lilac"
+	}, {
+		"value": 28,
+		"label": "Latte"
+	}],
+	"fashion_size": [{
+		"value": 33,
+		"label": "XL"
+	}, {
+		"value": 37,
+		"label": "XS"
+	}, {
+		"value": 36,
+		"label": "S"
+	}, {
+		"value": 35,
+		"label": "M"
+	}, {
+		"value": 34,
+		"label": "L"
+	}],
+	"has_video": [{
+		"value": true,
+		"label": "Has Video"
+	}],
+	"children_ids": [144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159],
+	"children_attributes": ["indexed_attributes", "url_key", "description", "fashion_material", "fashion_style", "fashion_color", "fashion_size", "has_video"],
+	"configurable_attributes": ["fashion_color", "fashion_size"],
+	"children.indexed_attributes": ["name", "url_key", "description", "fashion_material", "fashion_style", "status", "tax_class_id", "fashion_color", "fashion_size", "has_video"],
+	"children.url_key": ["anna-draped-top"],
+	"children.description": ["<p>The Anna Draped Top hangs beautifully in the all the right places. The soft, sheer material offers graceful lines and seamless movement. Back lace detail and tie at the neckline complete the look.  <\/p><p>Features:<\/p><ul><li>Draped neckline<\/li><li>Capped sleeves<\/li><li>Hits at the hips<\/li><li>Lace detail back &amp; tie neckline<\/li><li>Hand wash, line dry<\/li><\/ul>"],
+	"children.sku": ["VT04-RN-XS", "VT04-RN-S", "VT04-RN-M", "VT04-RN-L", "VT04-MT-XS", "VT04-MT-S", "VT04-MT-M", "VT04-MT-L", "VT04-LL-XS", "VT04-LL-S", "VT04-LL-M", "VT04-LL-L", "VT04-LA-XS", "VT04-LA-S", "VT04-LA-M", "VT04-LA-L"],
+	"id": 1104,
+	"stock": {
+		"qty": 0,
+		"status": true
+	},
+	"image": "\/v\/t\/vt04-mt_main.jpg"
+}
+```
+</details>
+
 #### Install the index
 
 When you are done with bulks, you can finish the installation of your index : 
