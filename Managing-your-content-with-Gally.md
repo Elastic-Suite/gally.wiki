@@ -147,7 +147,7 @@ Here is an example table of how your data should be structured per each type :
         "value": true,
         "label": "Has Video"
     },</pre></td></tr>
-<tr><td>float</td><td></td><pre>"length":127.04</pre></tr>
+<tr><td>float</td><td><pre>"length":127.04</pre></td></tr>
 <tr><td>object</td><td><pre>"actor": {
         "firstname": "Hugh",
         "lastname": "Jackman"
