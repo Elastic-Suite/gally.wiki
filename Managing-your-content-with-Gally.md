@@ -11,6 +11,24 @@ If you're a retailer that is running several brands, like www.shoes-shop.com and
 - Shoes Shop
 - Glasses Shop
 
+To create your catalog(s), you have to use the Catalog API. The catalog creation is required only once (or if later, you add a new catalog to your webshop).
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/catalogs</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>{
+  "code": "shoes_com",
+  "name": "Shoes Shop",
+}</pre></td></tr> 
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
+
 ### Define your localized catalogs
 
 In Gally, a **Localized Catalog** is the combination of a **Catalog** and a **locale**. Under the hood, this will allow to have one Elasticsearch index per catalog and locale, to be able to deal with different languages.
@@ -25,6 +43,28 @@ The resulting structure will then be :
 - Glasses Shop (Catalog) : 
   - Glasses Shop french (Localized Catalog)
   - Glasses Shop english (Localized Catalog)
+
+To create your localized catalog(s), you have to use the LocalizedCatalog API. The localized catalog(s) creation is required only once (or if later, you add a new locale to your webshop).
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/localizedcatalogs</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>{
+  "name": "Shoes Shop french",
+  "code": "shoes_com_fr",
+  "locale": "fr_FR",
+  "currency": "EUR",
+  "isDefault": true,
+  "catalog": "shoes_com"
+}</pre></td></tr> 
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
 
 That's as simple as that. 
 
@@ -62,6 +102,52 @@ The good news is, you don't have to bother with Elasticsearch complicated field 
 | category      | Category/Product relation field     | Contains the list of categories a product belongs to                       | 
 | reference     | Unique identifier field             | SKU                                                                        | 
 | image         | Image field                         | URLs of the product images                                                 | 
+
+#### Create source fields
+
+First, you have to create all your source fields. Source fields creation is required only once, or if the data type of your source field has changed in your ECommerce application.
+
+To create source fields, you have to use the SourceFields API : 
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/sourcefields</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>{
+  "code": "name",
+  "defaultLabel": "Product Name",
+  "type": "text",
+  "isFilterable": true,   // Not mandatory
+  "isSearchable": true,   // Not mandatory
+  "isSortable": true,     // Not mandatory
+  "isUsedForRules": true, // Not mandatory
+  "weight": 1,            // Not mandatory
+  "isSpellchecked": true, // Not mandatory
+  "metadata": "product"
+}</pre></td></tr> 
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
+
+Here are the details of all the source fields parameters : 
+
+| Parameter Name    | Detail                                                                        |
+|-------------------|-------------------------------------------------------------------------------|
+| code*              | The code of the source field. Unique identifier.                              |
+| defaultLabel*      | The label of the source field. Untranslated.                                  |
+| type*              | The type of the source field. As explained before.                            |
+| metadata*          | The entity type this fields relates to ("product", "category", or something else. |
+| isFilterable      | If this field is used for filtering. Can be changed in the back-office later. |
+| isSearchable      | If this field is used for searching. Can be changed in the back-office later. |
+| isSortable        | If this field is used for sorting. Can be changed in the back-office later.   |
+| isUsedForRules    | If this field is used for rules (virtual categories, boosts, etc...). Can be changed in the back-office later. |
+| weight            | Weight of this field for searching. Can be changed in the back-office later.  |
+| isSpellchecked    | If this field is spellchecked. Can be changed in the back-office later        |
+
 
 
 ### Sync your catalog data
