@@ -4,6 +4,6 @@ Welcome to the Gally wiki !
 
 Here you'll find everything to begin your journey with Gally and learn how to index content from your E-Commerce solution so that you can fully interact with it in the Gally Back-Office application.
 
-First, be sure to check the [https://github.com/Elastic-Suite/standalone/blob/master/INSTALL.md](install page) to build your project environment.
+First, be sure to check the [install page](https://github.com/Elastic-Suite/standalone/blob/master/INSTALL.md]) to build your project environment.
 
-Then you'll be all set to begin integrating your data with Gally by following our [Managing-your-content-with-Gally](integration guide)
+Then you'll be all set to begin integrating your data with Gally by following our [integration guide](Managing-your-content-with-Gally)
