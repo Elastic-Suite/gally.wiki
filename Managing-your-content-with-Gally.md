@@ -175,9 +175,23 @@ Here is an example table of how your data should be structured per each type :
     "qty": 0,
     "status": true
 },</pre></td></tr>
-<tr><td>category</td><td></td></tr>
-<tr><td>reference</td><td></td></tr>
-<tr><td>image</td><td></td></tr>
+<tr><td>category</td><td><pre>"category": [
+    {
+        "category_uid": "Mg==",
+        "id": "cat_2"
+    }, {
+        "name": "Tops",
+        "category_uid": "OA==",
+        "id": "cat_8"
+    }, {
+        "is_parent": true,
+        "name": "Blouses & Shirts",
+        "category_uid": "OQ==",
+        "id": "cat_9"
+    }
+]</pre></td></tr>
+<tr><td>reference</td><td><pre>"sku": "VT04"</pre></td></tr>
+<tr><td>image</td><td><pre>"image": "\/v\/t\/vt04-mt_main.jpg"</pre></td></tr>
 </table>
 
 #### Install the index
