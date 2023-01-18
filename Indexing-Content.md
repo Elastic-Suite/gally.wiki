@@ -1,22 +1,24 @@
-# Managing E-Commerce Content
+## Managing E-Commerce Content
 
 Gally is **tailored for E-Commerce** and is able to deal out-of-the-box with the most commonly used concepts in the E-Commerce world : **products** and **categories**.
 
-## Create your catalogs
+### Create your catalogs
 
-## Create your localized catalogs
+### Create your localized catalogs
 
-## Create your source fields and their options
+### Create your source fields and their options
 
-## Sync your catalog data
+### Sync your catalog data
 
-## Using the API to search for products
+### Using the API to search for products
 
-# Managing additional content
+## Managing additional content
 
-## Create Metadata
+But Gally is more clever than just products and categories. You can also add any other content type (pages, blog posts, etc...) to the engine easily, and to be able to search on those contents.
 
-## Index content
+### Create Metadata
 
-## Search for additional content
+### Index content
+
+### Search for additional content
 
