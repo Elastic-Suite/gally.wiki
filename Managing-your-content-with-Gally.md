@@ -122,16 +122,59 @@ Here is an example table of how your data should be structured per each type :
 
 <table>
 <th>Source Field Type</th><th>Data</th>
-<tr><td>text</td><td>name:"Nike red Shoes"</td></tr>
-<tr><td>keyword</td><td>my_identifier:"075d8b8"</td></tr>
-<tr><td>select</td><td></td></tr>
-<tr><td>int</td><td></td></tr>
-<tr><td>boolean</td><td></td></tr>
-<tr><td>float</td><td></td></tr>
-<tr><td>object</td><td></td></tr>
-<tr><td>date</td><td></td></tr>
-<tr><td>price</td><td></td></tr>
-<tr><td>stock</td><td></td></tr>
+<tr><td>text</td><td><pre>name:"Nike red Shoes"</pre></td></tr>
+<tr><td>keyword</td><td><pre>my_identifier:"075d8b8"</pre></td></tr>
+<tr><td>select</td><td><pre>"fashion_size": [
+    {
+        "value": 33,
+        "label": "XL"
+    }, {
+        "value": 37,
+        "label": "XS"
+    }, {
+        "value": 36,
+        "label": "S"
+    }, {
+        "value": 35,
+        "label": "M"
+    }, {
+        "value": 34,
+        "label": "L"
+    }
+]</pre></td></tr>
+<tr><td>int</td><td><pre>"width":12</td></tr>
+<tr><td>boolean</td><td><pre>"has_video": {
+        "value": true,
+        "label": "Has Video"
+    },</pre></td></tr>
+<tr><td>float</td><td></td><pre>"length":127.04</pre></tr>
+<tr><td>object</td><td><pre>"actor": {
+        "firstname": "Hugh",
+        "lastname": "Jackman"
+    },</pre></td></tr>
+<tr><td>date</td><td><pre>"created_at": "2022-09-07 14:57:19"</pre></td></tr>
+<tr><td>price</td><td><pre>"price": [
+    {
+        "price": 88,
+        "original_price": 88,
+        "group_id": 0,
+        "is_discounted": false
+    }, {
+        "price": 75,
+        "original_price": 88,
+        "group_id": 1,
+        "is_discounted": true
+    }, {
+        "price": 88,
+        "original_price": 88,
+        "group_id": 2,
+        "is_discounted": false
+    }
+],</pre></td></tr>
+<tr><td>stock</td><td><pre>"stock": {
+    "qty": 0,
+    "status": true
+},</pre></td></tr>
 <tr><td>category</td><td></td></tr>
 <tr><td>reference</td><td></td></tr>
 <tr><td>image</td><td></td></tr>
