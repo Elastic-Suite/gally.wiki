@@ -11,7 +11,7 @@ If you're a retailer that is running several brands, like www.shoes-shop.com and
 - Shoes Shop
 - Glasses Shop
 
-### Create your localized catalogs
+### Define your localized catalogs
 
 In Gally, a **Localized Catalog** is the combination of a **Catalog** and a **locale**. Under the hood, this will allow to have one Elasticsearch index per catalog and locale, to be able to deal with different languages.
 
@@ -28,7 +28,7 @@ The resulting structure will then be :
 
 That's as simple as that. 
 
-### Create your source fields and their options
+### Define your source fields and their options
 
 Now that you have your catalogs and localized catalogs, it's time to teach Gally how your catalog structure looks like.
 
@@ -40,8 +40,28 @@ This step will help Gally to define properly the underlying __mapping__ of the E
 
 The good news is, you don't have to bother with Elasticsearch complicated field types or to understand how they work, Gally's logic is wrapping this inside a more comprehensible manner to define field types.
 
-Here is a list of the available source fields types : 
+#### Default source field types
 
+| Type          | Details                                       | Example                                                         |
+|---------------|-----------------------------------------------|-----------------------------------------------------------------|
+| text          | Text fields                                   | Product Name, description, etc...                               | 
+| keyword       | Non-analyzed text fields                      | String identifiers, etc...                                      | 
+| select        | Fields that contains a closed list of values  | Brand, color, etc...                                            | 
+| int           | Integer fields                                | Unique identifiers, numerical values etc...                     | 
+| boolean       | True/false fields                             | "Eco label", "Suitable for childrens", etc...                   | 
+| float         | Floating numbers                              | Not "price" (see below), but rather "width", "length", etc...   | 
+| object        | Complex objects containing several sub-fields | Structured content (tree, persons with name and surname, etc...)|                                     
+| date          | Date field                                    |                                                                 | 
+
+#### Advanced source field types
+
+| Type          | Details                             | Example                                                                    |
+|---------------|-------------------------------------|----------------------------------------------------------------------------|
+| price         | Price field                         | Product prices for different customer groups, including potential discount | 
+| stock         | Stock field                         | Product stock field, including stock status and quantity                   |
+| category      | Category/Product relation field     | Contains the list of categories a product belongs to                       | 
+| reference     | Unique identifier field             | SKU                                                                        | 
+| image         | Image field                         | URLs of the product images                                                 | 
 
 
 ### Sync your catalog data
