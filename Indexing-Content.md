@@ -30,6 +30,20 @@ That's as simple as that.
 
 ### Create your source fields and their options
 
+Now that you have your catalogs and localized catalogs, it's time to teach Gally how your catalog structure looks like.
+
+That's where **source fields** appears. In Gally, each **source field** is the representation of a _field_ of your entities.
+
+Eg : If your products do have a name, a price and a brand, you need to tell Gally that you have those 3 source fields for the product entity type.
+
+This step will help Gally to define properly the underlying __mapping__ of the Elasticsearch indices that will be used for indexing and searching in content.
+
+The good news is, you don't have to bother with Elasticsearch complicated field types or to understand how they work, Gally's logic is wrapping this inside a more comprehensible manner to define field types.
+
+Here is a list of the available source fields types : 
+
+
+
 ### Sync your catalog data
 
 ### Using the API to search for products
