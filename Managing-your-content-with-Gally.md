@@ -137,10 +137,10 @@ Here are the details of all the source fields parameters :
 
 | Parameter Name    | Detail                                                                        |
 |-------------------|-------------------------------------------------------------------------------|
-| code*              | The code of the source field. Unique identifier.                              |
-| defaultLabel*      | The label of the source field. Untranslated.                                  |
-| type*              | The type of the source field. As explained before.                            |
-| metadata*          | The entity type this fields relates to ("product", "category", or something else. |
+| code*             | The code of the source field. Unique identifier.                              |
+| defaultLabel*     | The label of the source field. Untranslated.                                  |
+| type*             | The type of the source field. As explained before.                            |
+| metadata*         | The entity type this fields relates to ("product", "category", or something else. |
 | isFilterable      | If this field is used for filtering. Can be changed in the back-office later. |
 | isSearchable      | If this field is used for searching. Can be changed in the back-office later. |
 | isSortable        | If this field is used for sorting. Can be changed in the back-office later.   |
@@ -148,6 +148,30 @@ Here are the details of all the source fields parameters :
 | weight            | Weight of this field for searching. Can be changed in the back-office later.  |
 | isSpellchecked    | If this field is spellchecked. Can be changed in the back-office later        |
 
+#### Create source fields labels (when using several locales)
+
+If you are having several locales (Eg. fr_FR and en_US), you'll have to tell Gally how a source field label should be translated for a given catalog.
+
+Eg : "Material" should be "Matière" when browsing a french localized catalog.
+
+You have to do so with the SourceFieldLabel API.
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/source_field_labels</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>{
+  "sourceField": "material",          // The code of the source field
+  "localizedCatalog": "shoes_com_fr", // The localized catalog to target
+  "label": "Matière"                  // The translated label
+}</pre></td></tr> 
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+</details>
 
 
 ### Sync your catalog data
