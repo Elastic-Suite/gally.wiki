@@ -114,6 +114,29 @@ Then, bulk your data into this newly created index :
 
 The bulk Api is intended to be used with batches of items. You'll probably be willing to call it in a loop that is parsing your whole catalog and call it as much time as needed.
 
+##### Bulk format
+
+The Bulk API accepts jsonified version of the data you want to index. Your data has to be accurate with your source field types.
+
+Here is an example table of how your data should be structured per each type : 
+
+<table>
+<th>Source Field Type</th><th>Data</th>
+<tr><td>text</td><td>"Nike red Shoes"</td></tr>
+<tr><td>keyword</td><td>"075d8b8"</td></tr>
+<tr><td>select</td><td></td></tr>
+<tr><td>int</td><td></td></tr>
+<tr><td>boolean</td><td></td></tr>
+<tr><td>float</td><td></td></tr>
+<tr><td>object</td><td></td></tr>
+<tr><td>date</td><td></td></tr>
+<tr><td>price</td><td></td></tr>
+<tr><td>stock</td><td></td></tr>
+<tr><td>category</td><td></td></tr>
+<tr><td>reference</td><td></td></tr>
+<tr><td>image</td><td></td></tr>
+</table>
+
 #### Install the index
 
 When you are done with bulks, you can finish the installation of your index : 
