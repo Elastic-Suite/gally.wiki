@@ -4,11 +4,11 @@ Gally is **tailored for E-Commerce** and is able to deal out-of-the-box with the
 
 ### Authentication
 
-First of all, all the *write* operations will require you to be authenticated. 
+First of all, all the *write* operations will require you to be authenticated.
 
 You should have created an admin user during the setup of your project, that's the account you can use to operate with the API.
 
-To authenticate your API calls, you have to use the **authentication_token** API : 
+To authenticate your API calls, you have to use the **authentication_token** API :
 
 <details><summary>REST</summary>
 
@@ -24,19 +24,47 @@ To authenticate your API calls, you have to use the **authentication_token** API
 </details>
 
 <details><summary>GraphQl</summary>
-
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td>
+<td><pre>
+mutation {
+  tokenAuthentication(input: {
+    email: "admin@example.com"
+    password: "apassword"
+  }) {
+    authentication { token }
+  }
+}
+</pre></td></tr>
+<tr>
+<td>Response</td>
+<td><pre>
+{
+  "data": {
+    "tokenAuthentication": {
+      "authentication": {
+        "token": "eyJ0eXAi...o3w"
+      }
+    }
+  }
+}
+</pre></td>
+</tr>
+</table>
 </details>
 
-This auth token has then to be injected as a **Bearer:AUTH_TOKEN** in the "Authorization" header in all your subsequent API calls.
+This auth token has then to be injected as a **Bearer AUTH_TOKEN** in the `Authorization` HTTP header in all your subsequent API calls.
 
 ### Define your catalogs
 
 In Gally, a **Catalog** is the representation of a _scope_ of your E-Commerce website.
 
-If you're a retailer that is running several brands, like www.shoes-shop.com and www.glasses-shop.com, you'll want to create two different catalogs : 
+If you're a retailer that is running several brands, like www.shiny-shoes-shop.com and www.classic-glasses-shop.com, you'll want to create two different catalogs :
 
-- Shoes Shop
-- Glasses Shop
+- Shiny Shoes Shop
+- Classic Glasses Shop
 
 To create your catalog(s), you have to use the Catalog API. The catalog creation is required only once (or if later, you add a new catalog to your webshop).
 
@@ -46,8 +74,8 @@ To create your catalog(s), you have to use the Catalog API. The catalog creation
 <tr><td>URL</td><td>/catalogs</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
 <tr><td>Body</td><td><pre>{
-  "code": "shoes_com",
-  "name": "Shoes Shop",
+  "code": "shiny_shoes_com",
+  "name": "Shiny Shoes Shop"
 }</pre></td></tr> 
 <tr><td>Response</td><td>The created catalog, with IRI for later use</td></tr>
 </table>
@@ -55,22 +83,61 @@ To create your catalog(s), you have to use the Catalog API. The catalog creation
 
 <details><summary>GraphQl</summary>
 
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td>
+<td><pre>
+mutation {
+  createCatalog(input: {
+    code: "shiny_shoes_com"
+    name: "Shiny Shoes Shop"
+  }) {
+    catalog {
+      id
+      _id
+      code
+      name
+    }
+  }
+}</pre>
+</td></tr>
+<tr><td>Response</td><td>Here, the created catalog, with both :
+
+- the IRI (field `id`) for later use in REST endpoints
+- the internal ID (field `_id`) for later use in GraphQL endpoints
+<pre>
+{
+  "data": {
+    "createCatalog": {
+      "catalog": {
+        "id": "/catalogs/1",
+        "_id": 1,
+        "code": "shiny_shoes_com"
+        "name": "Shiny Shoes Shop"
+      }
+    }
+  }
+}
+</pre>
+</td></tr>
+</table>
 </details>
 
 ### Define your localized catalogs
 
 In Gally, a **Localized Catalog** is the combination of a **Catalog** and a **locale**. Under the hood, this will allow to have one Elasticsearch index per catalog and locale, to be able to deal with different languages.
 
-So if your previously seen Shoes Shop and Glasses Shop are available both in english and french, you'll have two localized catalogs for each of them.
+So if your previously seen Shiny Shoes Shop and Classic Glasses Shop are available both in English and French, you'll have two localized catalogs for each of them.
 
-The resulting structure will then be : 
+The resulting structure will then be :
 
-- Shoes Shop (Catalog) : 
-  - Shoes Shop french (Localized Catalog)
-  - Shoes Shop english (Localized Catalog)
-- Glasses Shop (Catalog) : 
-  - Glasses Shop french (Localized Catalog)
-  - Glasses Shop english (Localized Catalog)
+- Shiny Shoes Shop (Catalog) :
+  - Shiny Shoes French (Localized Catalog)
+  - Shiny Shoes English (Localized Catalog)
+- Classic Glasses Shop (Catalog) :
+  - Classic Glasses French (Localized Catalog)
+  - Classic Glasses English (Localized Catalog)
 
 To create your localized catalog(s), you have to use the LocalizedCatalog API. The localized catalog(s) creation is required only once (or if later, you add a new locale to your webshop).
 
@@ -80,12 +147,12 @@ To create your localized catalog(s), you have to use the LocalizedCatalog API. T
 <tr><td>URL</td><td>/localizedcatalogs</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
 <tr><td>Body</td><td><pre>{
-  "name": "Shoes Shop french",
-  "code": "shoes_com_fr",
+  "name": "Shiny Shoes French",
+  "code": "shiny_shoes_com_fr",
   "locale": "fr_FR",
   "currency": "EUR",
   "isDefault": true,
-  "catalog": "shoes_com"
+  "catalog": "shiny_shoes_com"
 }</pre></td></tr> 
 <tr><td>Response</td><td>The created localized catalog, with IRI for later use</td></tr>
 </table>
@@ -95,7 +162,7 @@ To create your localized catalog(s), you have to use the LocalizedCatalog API. T
 
 </details>
 
-That's as simple as that. 
+That's as simple as that.
 
 ### Define your source fields and their options
 
@@ -111,16 +178,16 @@ The good news is, you don't have to bother with Elasticsearch complicated field 
 
 #### Default source field types
 
-| Type          | Details                                       | Example                                                         |
-|---------------|-----------------------------------------------|-----------------------------------------------------------------|
-| text          | Text fields                                   | Product Name, description, etc...                               | 
-| keyword       | Non-analyzed text fields                      | String identifiers, etc...                                      | 
-| select        | Fields that contains a closed list of values  | Brand, color, etc...                                            | 
-| int           | Integer fields                                | Unique identifiers, numerical values etc...                     | 
-| boolean       | True/false fields                             | "Eco label", "Suitable for childrens", etc...                   | 
-| float         | Floating numbers                              | Not "price" (see below), but rather "width", "length", etc...   | 
-| object        | Complex objects containing several sub-fields | Structured content (tree, persons with name and surname, etc...)|                                     
-| date          | Date field                                    |                                                                 | 
+| Type          | Details                                       | Example                                                          |
+|---------------|-----------------------------------------------|------------------------------------------------------------------|
+| text          | Text fields                                   | Product Name, description, etc...                                | 
+| keyword       | Non-analyzed text fields                      | String identifiers, etc...                                       | 
+| select        | Fields that contains a closed list of values  | Brand, color, etc...                                             | 
+| int           | Integer fields                                | Unique identifiers, numerical values etc...                      | 
+| boolean       | True/false fields                             | "Eco label", "Suitable for children", etc...                     | 
+| float         | Floating numbers                              | Not "price" (see below), but rather "width", "length", etc...    | 
+| object        | Complex objects containing several sub-fields | Structured content (tree, persons with name and surname, etc...) |                                     
+| date          | Date field                                    |                                                                  | 
 
 #### Advanced source field types
 
@@ -136,7 +203,7 @@ The good news is, you don't have to bother with Elasticsearch complicated field 
 
 First, you have to create all your source fields. Source fields creation is required only once, or if the data type of your source field has changed in your ECommerce application.
 
-To create source fields, you have to use the SourceFields API : 
+To create source fields, you have to use the SourceFields API :
 
 <details><summary>REST</summary>
 
@@ -163,26 +230,26 @@ To create source fields, you have to use the SourceFields API :
 
 </details>
 
-Here are the details of all the source fields parameters : 
+Here are the details of all the source fields parameters :
 
-| Parameter Name    | Detail                                                                        |
-|-------------------|-------------------------------------------------------------------------------|
-| code*             | The code of the source field. Unique identifier.                              |
-| defaultLabel*     | The label of the source field. Untranslated.                                  |
-| type*             | The type of the source field. As explained before.                            |
-| metadata*         | The entity type this fields relates to ("product", "category", or something else. |
-| isFilterable      | If this field is used for filtering. Can be changed in the back-office later. |
-| isSearchable      | If this field is used for searching. Can be changed in the back-office later. |
-| isSortable        | If this field is used for sorting. Can be changed in the back-office later.   |
+| Parameter Name    | Detail                                                                                                         |
+|-------------------|----------------------------------------------------------------------------------------------------------------|
+| code*             | The code of the source field. Unique identifier.                                                               |
+| defaultLabel*     | The label of the source field. Untranslated.                                                                   |
+| type*             | The type of the source field. As explained before.                                                             |
+| metadata*         | The entity type this fields relates to ("product", "category", or something else.                              |
+| isFilterable      | If this field is used for filtering. Can be changed in the back-office later.                                  |
+| isSearchable      | If this field is used for searching. Can be changed in the back-office later.                                  |
+| isSortable        | If this field is used for sorting. Can be changed in the back-office later.                                    |
 | isUsedForRules    | If this field is used for rules (virtual categories, boosts, etc...). Can be changed in the back-office later. |
-| weight            | Weight of this field for searching. Can be changed in the back-office later.  |
-| isSpellchecked    | If this field is spellchecked. Can be changed in the back-office later        |
+| weight            | Weight of this field for searching. Can be changed in the back-office later.                                   |
+| isSpellchecked    | If this field is spellchecked. Can be changed in the back-office later                                         |
 
 #### Create source fields labels (when using several locales)
 
-If you are having several locales (Eg. fr_FR and en_US), you'll have to tell Gally how a source field label should be translated for a given catalog.
+If you are having several locales (e.g. fr_FR and en_US), you'll have to tell Gally how a source field label should be translated for a given catalog.
 
-Eg : "Material" should be "Matière" when browsing a french localized catalog.
+Eg : "Material" should be "Matière" when browsing a French localized catalog.
 
 You have to do so with the SourceFieldLabel API.
 
@@ -192,9 +259,9 @@ You have to do so with the SourceFieldLabel API.
 <tr><td>URL</td><td>/source_field_labels</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
 <tr><td>Body</td><td><pre>{
-  "sourceField": "/source_fields/4",  // The IRI of the "material" source field
-  "localizedCatalog": "shoes_com_fr", // The localized catalog to target
-  "label": "Matière"                  // The translated label
+  "sourceField": "/source_fields/4",        // The IRI of the "material" source field
+  "localizedCatalog": "shiny_shoes_com_fr", // The localized catalog to target
+  "label": "Matière"                        // The translated label
 }</pre></td></tr> 
 <tr><td>Response</td><td>The created source field label, with IRI for later use</td></tr>
 </table>
@@ -233,9 +300,9 @@ You have to do so with the SourceFieldOption API.
 
 #### Create source fields options labels (for "select" source fields, when using several locales)
 
-If you are having several locales (Eg. fr_FR and en_US), you'll have to tell Gally how a source field option label should be translated for a given catalog.
+If you are having several locales (e.g. fr_FR and en_US), you'll have to tell Gally how a source field option label should be translated for a given catalog.
 
-Eg : "Leather" value of the "Material" Source Field should be "Cuir" when browsing a french localized catalog.
+Eg : "Leather" value of the "Material" Source Field should be "Cuir" when browsing a French localized catalog.
 
 You have to do so with the SourceFieldOptionLabel API.
 
@@ -267,7 +334,7 @@ This means that you have to repeat the following process twice.
 
 #### Creating your index
 
-To do so, you first have to ask for creating a new index : 
+To do so, you first have to ask for creating a new index :
 
 <details><summary>REST</summary>
 
@@ -289,7 +356,7 @@ This method will give you the newly created index identifier.
 
 #### Bulk your data
 
-Then, bulk your data into this newly created index : 
+Then, bulk your data into this newly created index :
 
 <details><summary>REST</summary>
 
@@ -315,7 +382,7 @@ The bulk Api is intended to be used with batches of items. You'll probably be wi
 
 The Bulk API accepts jsonified version of the data you want to index. Your data has to be accurate with your source field types.
 
-Here is an example table of how your data should be structured per each type : 
+Here is an example table of how your data should be structured per each type :
 
 <table>
 <th>Source Field Type</th><th>Data</th>
@@ -339,7 +406,7 @@ Here is an example table of how your data should be structured per each type :
         "label": "L"
     }
 ]</pre></td></tr>
-<tr><td>int</td><td><pre>"width":12</td></tr>
+<tr><td>int</td><td><pre>"width":12</pre></td></tr>
 <tr><td>boolean</td><td><pre>"has_video": {
         "value": true,
         "label": "Has Video"
@@ -526,7 +593,7 @@ Here is an example table of how your data should be structured per each type :
 
 #### Install the index
 
-When you are done with bulks, you can finish the installation of your index : 
+When you are done with bulks, you can finish the installation of your index :
 
 <details><summary>REST</summary>
 
@@ -540,7 +607,7 @@ When you are done with bulks, you can finish the installation of your index :
 
 </details>
 
-And then, refresh it : 
+And then, refresh it :
 
 <details><summary>REST</summary>
 
@@ -559,11 +626,11 @@ And then, refresh it :
 
 You may not want to re-create a new index and process all your content when something has changed by your side. That's where differential indexing will help you.
 
-If you have some data that has changed recently (Eg : a product has been edited), here's how you want to proceed : 
+If you have some data that has changed recently (Eg : a product has been edited), here's how you want to proceed :
 
 ##### Get the current "live" index
 
-You can get the current live index by calling the indices API : 
+You can get the current live index by calling the indices API :
 
 <details><summary>REST</summary>
 
