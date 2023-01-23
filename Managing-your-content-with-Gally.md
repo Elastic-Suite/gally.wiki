@@ -73,11 +73,25 @@ To create your catalog(s), you have to use the Catalog API. The catalog creation
 <table>
 <tr><td>URL</td><td>/catalogs</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
-<tr><td>Body</td><td><pre>{
+<tr><td>Body</td><td><pre>
+{
   "code": "shiny_shoes_com",
   "name": "Shiny Shoes Shop"
-}</pre></td></tr> 
-<tr><td>Response</td><td>The created catalog, with IRI for later use</td></tr>
+}
+</pre></td></tr>
+<tr><td>Response</td><td>The created catalog, with IRI (field `@id`) for later use
+<pre>
+{
+  "@context": "/contexts/Catalog",
+  "@id": "/catalogs/1",
+  "@type": "Catalog",
+  "id": 1,
+  "code": "shiny_shoes_com",
+  "name": "Shiny Shoes Shop",
+  "localizedCatalogs": []
+}
+</pre>
+</td></tr>
 </table>
 </details>
 
@@ -100,12 +114,12 @@ mutation {
       name
     }
   }
-}</pre>
+}
+</pre>
 </td></tr>
 <tr><td>Response</td><td>Here, the created catalog, with both :
-
-- the IRI (field `id`) for later use in REST endpoints
-- the internal ID (field `_id`) for later use in GraphQL endpoints
+- the IRI (field `id`) for later use in REST and GraphQL endpoints
+- the internal ID (field `_id`)
 <pre>
 {
   "data": {
@@ -146,20 +160,75 @@ To create your localized catalog(s), you have to use the LocalizedCatalog API. T
 <table>
 <tr><td>URL</td><td>/localizedcatalogs</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
-<tr><td>Body</td><td><pre>{
+<tr><td>Body</td><td><pre>
+{
   "name": "Shiny Shoes French",
   "code": "shiny_shoes_com_fr",
   "locale": "fr_FR",
   "currency": "EUR",
   "isDefault": true,
-  "catalog": "shiny_shoes_com"
-}</pre></td></tr> 
-<tr><td>Response</td><td>The created localized catalog, with IRI for later use</td></tr>
+  "catalog": "/catalogs/1"
+}
+</pre></td></tr>
+<tr><td>Response</td><td>The created localized catalog, with IRI (field `@id`) for later use
+<pre>
+{
+  "@context": "/contexts/LocalizedCatalog",
+  "@id": "/localized_catalogs/1",
+  "@type": "LocalizedCatalog",
+  "id": 1,
+  "name": "Shiny Shoes French",
+  "code": "shiny_shoes_com_fr",
+  "locale": "fr_FR",
+  "currency": "EUR",
+  "isDefault": true,
+  "catalog": "/catalogs/1",
+  "localName": "French (France)"
+}
+</pre></td></tr>
 </table>
 </details>
 
 <details><summary>GraphQl</summary>
 
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>
+mutation {
+  createLocalizedCatalog(input: {
+    name: "Shiny Shoes French"
+    code: "shiny_shoes_com_fr"
+    locale: "fr_FR"
+    currency: "EUR"
+    isDefault: true
+    catalog: "/catalogs/1"
+  }) {
+    localizedCatalog {
+      id
+      _id
+      code
+      name
+    }
+  }
+}
+</pre></td></tr>
+<tr><td>Response</td><td>The created localized catalog, with IRI (field `id`) for later use
+<pre>
+{
+  "data": {
+    "createLocalizedCatalog": {
+      "localizedCatalog": {
+        "id": "/localized_catalogs/1",
+        "_id": 1,
+        "code": "shiny_shoes_com_fr",
+        "name": "Shiny Shoes French"
+      }
+    }
+  }
+}
+</pre></td></tr>
+</table>
 </details>
 
 That's as simple as that.
@@ -210,7 +279,8 @@ To create source fields, you have to use the SourceFields API :
 <table>
 <tr><td>URL</td><td>/sourcefields</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
-<tr><td>Body</td><td><pre>{
+<tr><td>Body</td><td><pre>
+{
   "code": "name",
   "defaultLabel": "Product Name",
   "type": "text",
@@ -220,13 +290,57 @@ To create source fields, you have to use the SourceFields API :
   "isUsedForRules": true, // Not mandatory
   "weight": 1,            // Not mandatory
   "isSpellchecked": true, // Not mandatory
-  "metadata": "product"
-}</pre></td></tr> 
+  "metadata": "/metadata/1"
+}
+</pre></td></tr>
 <tr><td>Response</td><td>The created source field, with IRI for later use</td></tr>
 </table>
 </details>
 
 <details><summary>GraphQl</summary>
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>
+mutation {
+  createSourceField(input: {
+    code: "alternative_name",
+    defaultLabel: "Product Alternative Name",
+    type: "text",
+    isSystem: true,
+    isFilterable: true,   # Not mandatory
+    isSearchable: true,   # Not mandatory
+    isSortable: true,     # Not mandatory
+    isUsedForRules: true, # Not mandatory
+    weight: 1,            # Not mandatory
+    isSpellchecked: true, # Not mandatory
+    metadata: "/metadata/1"
+  }) {
+    sourceField {
+      id
+      _id
+      code
+    }
+  }
+}
+</pre>
+</td></tr>
+<tr><td>Response</td><td>The created source field , with IRI (field `id`) for later use
+<pre>
+{
+  "data": {
+    "createSourceField": {
+      "sourceField": {
+        "id": "/source_fields/1",
+        "_id": 1,
+        "code": "name"
+      }
+    }
+  }
+}
+</pre></td>
+</tr>
+</table>
 
 </details>
 
@@ -258,16 +372,66 @@ You have to do so with the SourceFieldLabel API.
 <table>
 <tr><td>URL</td><td>/source_field_labels</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
-<tr><td>Body</td><td><pre>{
-  "sourceField": "/source_fields/4",        // The IRI of the "material" source field
-  "localizedCatalog": "shiny_shoes_com_fr", // The localized catalog to target
-  "label": "Matière"                        // The translated label
-}</pre></td></tr> 
-<tr><td>Response</td><td>The created source field label, with IRI for later use</td></tr>
+<tr><td>Body</td><td><pre>
+{
+  "sourceField": "/source_fields/4",          // The IRI of the "material" source field
+  "localizedCatalog": "/localized_catalogs/1", // The localized catalog to target
+  "label": "Matière"                          // The translated label
+}
+</pre></td></tr>
+<tr><td>Response</td>
+<td>The created source field label, with IRI (field `@id`) for later use
+<pre>
+{
+  "@context": "/contexts/SourceFieldLabel",
+  "@id": "/source_field_labels/137",
+  "@type": "SourceFieldLabel",
+  "id": 137,
+  "sourceField": "/source_fields/4",
+  "localizedCatalog": "/localized_catalogs/1",
+  "label": "Matière"
+}
+</pre>
+</td></tr>
 </table>
 </details>
 
 <details><summary>GraphQl</summary>
+
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>
+mutation {
+  createSourceFieldLabel(input: {
+    sourceField: "/source_fields/4",
+    localizedCatalog: "/localized_catalogs/1",
+    label: "Matière"
+  }) {
+    sourceFieldLabel {
+      id
+      _id
+      label
+    }
+  }
+}
+</pre>
+</td></tr>
+<tr><td>Response</td><td>The created source field , with IRI (field `id`) for later use
+<pre>
+{
+  "data": {
+    "createSourceFieldLabel": {
+      "sourceFieldLabel": {
+        "id": "/source_field_labels/137",
+        "_id": 137,
+        "label": "Matière"
+      }
+    }
+  }
+}
+</pre></td></tr>
+</table>
 
 </details>
 
@@ -275,7 +439,7 @@ You have to do so with the SourceFieldLabel API.
 
 For your source fields that are of type "select", it means they are option-based. You then need to inform Gally what are the options of each field.
 
-Eg : "Material" could have the following options : "Cotton","Wool","Leather"...
+Eg : "Material" could have the following options : "Cotton", "Wool", "Leather"...
 
 You have to do so with the SourceFieldOption API.
 
@@ -284,17 +448,74 @@ You have to do so with the SourceFieldOption API.
 <table>
 <tr><td>URL</td><td>/source_field_options</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
-<tr><td>Body</td><td><pre>{
-  "code": "material_cotton",          // Unique identifier of the option
+<tr><td>Body</td><td><pre>
+{
+  "code": "material_leather",         // Unique identifier of the option
   "sourceField": "/source_fields/4",  // The IRI of the "material" source field
   "position": 0,                      // The position of this option within all the options
-  "defaultLabel": "Cotton"            // The default label of this option
-}</pre></td></tr> 
-<tr><td>Response</td><td>The created option, with IRI for later use</td></tr>
+  "defaultLabel": "Leather"           // The default label of this option
+}
+</pre></td></tr>
+<tr><td>Response</td>
+<td>The created option, with IRI (field `@id`) for later use
+<pre>
+{
+  "@context": "/contexts/SourceFieldOption",
+  "@id": "/source_field_options/1231",
+  "@type": "SourceFieldOption",
+  "id": 1231,
+  "code": "material_leather",
+  "sourceField": "/source_fields/4",
+  "position": 0,
+  "defaultLabel": "Leather",
+  "labels": []
+}
+</pre>
+</td></tr>
 </table>
 </details>
 
 <details><summary>GraphQl</summary>
+
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td>
+<pre>
+mutation {
+  createSourceFieldOption(input: {
+    code: "material_leather",         # Unique identifier of the option
+    sourceField: "/source_fields/4",  # The IRI of the "material" source field
+    position: 0,                      # The position of this option within all the options
+    defaultLabel: "Leather"           # The default label of this option
+  }) {
+    sourceFieldOption {
+      id
+      code
+      position
+      defaultLabel
+    }
+  }
+}
+</pre>
+</td></tr>
+<tr><td>Response</td><td>The created source field , with IRI (field `id`) for later use
+<pre>
+{
+  "data": {
+    "createSourceFieldOption": {
+      "sourceFieldOption": {
+        "id": "/source_field_options/1231",
+        "_id": 1231,
+        "code": "material_leather",
+        "position": 0,
+        "defaultLabel": "Leather"
+      }
+    }
+  }
+}
+</pre></td></tr>
+</table>
 
 </details>
 
@@ -311,16 +532,77 @@ You have to do so with the SourceFieldOptionLabel API.
 <table>
 <tr><td>URL</td><td>/source_field_options_labels</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
-<tr><td>Body</td><td><pre>{
-  "sourceFieldOption": "/source_field_options/4", // IRI of the option created previously
-  "localizedCatalog": "localized_catalogs/1",     // IRI of the localized catalog the option belongs to
-  "label": "Cuir"                                 // The translated label
-}</pre></td></tr> 
-<tr><td>Response</td><td>The created option label, with IRI for later use</td></tr>
+<tr><td>Body</td><td><pre>
+{
+  "sourceFieldOption": "/source_field_options/1231",  // IRI of the option created previously
+  "localizedCatalog": "/localized_catalogs/1",        // IRI of the localized catalog the option belongs to
+  "label": "Cuir"                                     // The translated label
+}
+</pre></td></tr>
+<tr><td>Response</td><td>The created option label, with IRI (field `@id`) for later use
+<pre>
+{
+  "@context": "/contexts/SourceFieldOptionLabel",
+  "@id": "/source_field_option_labels/1365",
+  "@type": "SourceFieldOptionLabel",
+  "id": 1365,
+  "sourceFieldOption": {
+    "@id": "/source_field_options/1231",
+    "@type": "SourceFieldOption",
+    "code": "material_leather"
+  },
+  "localizedCatalog": "/localized_catalogs/1",
+  "label": "Cuir"
+}
+</pre></td></tr>
 </table>
 </details>
 
 <details><summary>GraphQl</summary>
+
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td>
+<pre>
+mutation {
+  createSourceFieldOptionLabel(input: {
+    sourceFieldOption: "/source_field_options/1231",
+    localizedCatalog: "/localized_catalogs/1",
+    label: "Cuir"
+  }) {
+    sourceFieldOptionLabel {
+      _id
+      id
+      label
+      sourceFieldOption {
+        id
+        code
+      }
+    }
+  }
+}
+</pre>
+</td></tr>
+<tr><td>Response</td><td>The created source field , with IRI (field `id`) for later use
+<pre>
+{
+  "data": {
+    "createSourceFieldOptionLabel": {
+      "sourceFieldOptionLabel": {
+        "_id": 1371,
+        "id": "/source_field_option_labels/1371",
+        "label": "Cuir",
+        "sourceFieldOption": {
+          "id": "/source_field_options/1231",
+          "code": "material_leather"
+        }
+      }
+    }
+  }
+}
+</pre></td></tr>
+</table>
 
 </details>
 
@@ -334,21 +616,75 @@ This means that you have to repeat the following process twice.
 
 #### Creating your index
 
-To do so, you first have to ask for creating a new index :
+To do so, you first have to ask for creating a new index by providing an existing entity type and a localized catalog identifier (either the localized catalog code or its internal ID - **not** the IRI).
 
 <details><summary>REST</summary>
 
 <table>
 <tr><td>URL</td><td>/indices</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
-<tr><td>Body</td><td><pre>{
-  "entityType": "string",
-  "localizedCatalog": "string"
-}</pre></td></tr> 
+<tr><td>Body</td><td><pre>
+{
+  "entityType": "product",                  // existing metadata entity type (e.g. "product" or "category")
+  "localizedCatalog": "shiny_shoes_com_fr"  // the localized catalog code (e.g. "shiny_shoes_com_fr" or id e.g. "1")
+}
+</pre></td></tr>
+<tr><td>Response</td>
+<td>The created index with IRI (field `@id`) and name (`name`) for later use
+<pre>
+{
+  "@context": "/contexts/Index",
+  "@id": "/indices/gally_shiny_shoes_com_fr_product_20230123_150312",
+  "@type": "Index",
+  "name": "gally_shiny_shoes_com_fr_product_20230123_150312",
+  "aliases": [
+    ".catalog_13",
+    ".entity_product"
+  ]
+}
+</pre>
+</td></tr>
 </table>
 </details>
 
 <details><summary>GraphQl</summary>
+
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td>
+<pre>
+mutation {
+  createIndex(input: {
+    entityType: "product"                   # existing metadata entity type (e.g. "product" or "category")
+    localizedCatalog: "shiny_shoes_com_fr"  # the localized catalog code (e.g. "shiny_shoes_com_fr" or id e.g. "1")
+  }) {
+    index {
+      id
+      name
+    }
+  }
+}
+</pre>
+</td></tr>
+<tr><td>Response</td><td>The created index with IRI (field `id`) and name (`name`) for later use
+<pre>
+{
+  "data": {
+    "createIndex": {
+      "index": {
+        "id": "/indices/gally_shiny_shoes_com_fr_product_20230123_150605",
+        "name": "gally_shiny_shoes_com_fr_product_20230123_150605",
+        "aliases": [
+          ".catalog_13",
+          ".entity_product"
+        ]
+      }
+    }
+  }
+}
+</pre></td></tr>
+</table>
 
 </details>
 
@@ -363,12 +699,14 @@ Then, bulk your data into this newly created index :
 <table>
 <tr><td>URL</td><td>/index_documents</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
-<tr><td>Body</td><td><pre>{
+<tr><td>Body</td><td><pre>
+{
   "indexName": "string",
   "documents": [
     "string"
   ]
-}</pre></td></tr> 
+}
+</pre></td></tr>
 </table>
 </details>
 
