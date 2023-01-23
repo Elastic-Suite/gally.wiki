@@ -307,7 +307,7 @@ mutation {
     code: "alternative_name",
     defaultLabel: "Product Alternative Name",
     type: "text",
-    isSystem: true,
+    isSystem: false,
     isFilterable: true,   # Not mandatory
     isSearchable: true,   # Not mandatory
     isSortable: true,     # Not mandatory
@@ -931,18 +931,81 @@ Here is an example table of how your data should be structured per each type :
 
 #### Install the index
 
-When you are done with bulks, you can finish the installation of your index :
+When you are done with bulks, you can finish the installation of your index which will make sure that:
+* from now on, this is the index that will be targeted when you use the API search endpoints for the given entity type and localized catalog ;
+* this works because your index receives a special unique index alias of the form `[prefix]_[localized_catalog_code]_[entity_type]` which characterizes the *live* index for that localized catalog and entity type.
+
 
 <details><summary>REST</summary>
 
 <table>
-<tr><td>URL</td><td>/indices/install/{name}</td></tr>
+<tr><td>URL</td><td>/indices/install/{name}
+Example:<pre>/indices/install/gally_shiny_shoes_com_fr_product_20230123_150312</pre>
+</td></tr>
 <tr><td>Method</td><td>PUT</td></tr>
+<tr><td>Response</td>
+<td>The installed index with updated aliases and status.<br />
+Note the extra alias which is similar to the index name but without the timestamp.
+<pre>
+{
+  "@context": "/contexts/Index",
+  "@id": "/indices/gally_shiny_shoes_com_fr_product_20230123_150605",
+  "@type": "Index",
+  "name": "gally_shiny_shoes_com_fr_product_20230123_150605",
+  "aliases": [
+    ".catalog_1",
+    ".entity_product"
+  ],
+  "docsCount": 0,
+  "size": "226b",
+  "entityType": "product",
+  "localizedCatalog": "/localized_catalogs/1",
+  "status": "indexing"
+}
+</pre>
+</td></tr>
 </table>
 </details>
 
 <details><summary>GraphQl</summary>
-
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td>
+<pre>
+mutation {
+  installIndex(input: {
+    name: "gally_shiny_shoes_com_fr_product_20230123_150605"
+  }) {
+    index {
+      name
+      aliases
+      status
+    }
+  }
+}
+</pre>
+</td></tr>
+<tr><td>Response</td><td>The installed index with updated aliases and status.<br />
+Note the extra alias which is similar to the index name but without the timestamp.
+<pre>
+{
+  "data": {
+    "installIndex": {
+      "index": {
+        "name": "gally_shiny_shoes_com_fr_product_20230123_150605",
+        "aliases": [
+          ".catalog_1",
+          ".entity_product",
+          "gally_shiny_shoes_com_fr_product"
+        ],
+        "status": "live"
+      }
+    }
+  }
+}
+</pre></td></tr>
+</table>
 </details>
 
 And then, refresh it :
@@ -950,13 +1013,39 @@ And then, refresh it :
 <details><summary>REST</summary>
 
 <table>
-<tr><td>URL</td><td>/indices/refresh/{name}</td></tr>
+<tr><td>URL</td><td>/indices/refresh/{name}<br/>
+Example:
+<pre>/indices/refresh/gally_shiny_shoes_com_fr_product_20230123_150605</pre>
+
+Note that since the index is installed, you can also use the unique alias to reference it:
+<pre>/indices/refresh/gally_shiny_shoes_com_fr_product</pre>
+</td></tr>
 <tr><td>Method</td><td>PUT</td></tr>
 </table>
 </details>
 
 <details><summary>GraphQl</summary>
 
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td>
+<pre>
+mutation {
+  refreshIndex(input: {
+    name: "gally_shiny_shoes_com_fr_product_20230123_150605"
+    # since the index is installed, you can also use the unique alias to reference it:
+    # name: "gally_shiny_shoes_com_fr_product"
+  }) {
+    index {
+      name
+      aliases
+      status
+    }
+  }
+}
+</pre></td></tr>
+</table>
 </details>
 
 
