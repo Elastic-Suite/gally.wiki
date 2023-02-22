@@ -1110,6 +1110,8 @@ Just call the bulk API to those indices with the updated data.
 
 ### Using the API to search for products
 
+To search on products, you are supposed to use the **specialized search api 'products()'**.
+
 
 
 ## Managing additional content
