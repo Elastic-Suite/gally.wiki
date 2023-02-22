@@ -1121,6 +1121,7 @@ pageSize                      | Page size
 currentCategoryId             | Indicates the current Category you are browsing. Mandatory for `product_catalog` requests.
 search                        | The text query to use for searching. Mandatory for `product_search` requests.
 sort                          | The field that should be used for sorting, with the selected direction (`asc` or `desc`)
+filter                        | An array of filters to apply. The list of available filters is automatically generated according to the filterable source fields of the `product` metadata.
 
 <details><summary>GraphQl</summary>
 <table>
@@ -1288,12 +1289,12 @@ To search on additional content, you are supposed to use the **standardized Grap
 
 Parameter                     | Details                                           
 ------------------------------|-------------------------------------------------------------
-requestType                   | The identifier of the "request type" : in which context you are retrieving products. Could be `product_catalog` (catalog navigation) or `product_search` (fulltext search).
+entityType                    | The identifier of the metadata you're searching on.
 localizedCatalog              | The code or id of the localized catalog you're searching on.
 currentPage                   | Current page
 pageSize                      | Page size
-currentCategoryId             | Indicates the current Category you are browsing. Mandatory for `product_catalog` requests.
-search                        | The text query to use for searching. Mandatory for `product_search` requests.
+search                        | The text query to use for searching. Mandatory for fulltext requests.
+filter                        | A combination of filters on source fields that are filterables.
 sort                          | The field that should be used for sorting, with the selected direction (`asc` or `desc`)
 
 <details><summary>GraphQl</summary>
@@ -1302,38 +1303,28 @@ sort                          | The field that should be used for sorting, with 
 <tr><td>Method</td><td>POST</td></tr>
 <tr><td>Body</td><td>
 <pre>
-query getProducts(
-    $requestType: ProductRequestTypeEnum!,
+query getDocuments(
+    $entityType: String!,
     $localizedCatalog: String!,
     $currentPage: Int,
-    $currentCategoryId: String,
     $pageSize: Int,
     $search: String,
-    $sort: ProductSortInput
+    $sort: SortInput
 ) {
-    products(
-        requestType: $requestType,
+    documents(
+        entityType: $entityType,
         localizedCatalog: $localizedCatalog,
         currentPage: $currentPage,
-        currentCategoryId: $currentCategoryId,
         pageSize: $pageSize,
         search: $search,
         sort: $sort,
         filter: {}
     ) {
 		collection {
-			...on Product {
+			...on Document {
 				id 
-				sku 
-				name 
 				score 
-				image 
-				stock {
-					status
-				}
-				price {
-					price
-				}
+				source
 			}
 		}
 		paginationInfo {
@@ -1365,7 +1356,7 @@ query getProducts(
 <td><pre>
 {
   "localizedCatalog": "1",
-  "requestType": "product_search",
+  "entityType": "product",
   "currentPage": 1,
   "pageSize": 10,
   "search": "scarf"
