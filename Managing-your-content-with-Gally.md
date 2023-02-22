@@ -1108,8 +1108,9 @@ The index (or indices) that has **status:live** and **entityType:product** are t
 
 Just call the bulk API to those indices with the updated data.
 
-
 ### Using the API to search for products
+
+
 
 ## Managing additional content
 
@@ -1175,9 +1176,15 @@ mutation {
 
 ### Init the source fields of your metadata
 
+As you could do for Products or Categories, you will have to define the source fields of your custom content type.
 
+[This is done the same way](#define-your-source-fields-and-their-options)
+
+:warning: For additional metadata, you have to create one field that is named **id** which has the **integer** type. This field is mandatory because it's used internally as an unique identifier.
 
 ### Index content
+
+
 
 ### Search for additional content
 
