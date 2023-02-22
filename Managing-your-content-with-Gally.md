@@ -1117,6 +1117,66 @@ But Gally is more clever than just products and categories. You can also add any
 
 ### Create Metadata
 
+To index additional content (pages, articles, blog posts, recipes, etc...) you need to create "metadata" associated to each of them.
+
+<details><summary>REST</summary>
+
+<table>
+<tr><td>URL</td><td>/metadata</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td><pre>{
+  "entity": "blog_post"
+}</pre></td></tr> 
+<tr><td>Response</td><td>The created metadata, with IRI for later use</td></tr>
+</table>
+</details>
+</table>
+</details>
+
+<details><summary>GraphQl</summary>
+
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td>
+<td><pre>
+mutation {
+  createMetadata(input: {
+    entity: "blog_post"
+  }) {
+    metadata {
+      id
+      _id
+      entity
+    }
+  }
+}
+</pre>
+</td></tr>
+<tr><td>Response</td><td>Here, the created metadata, with both :
+- the IRI (field `id`) for later use in REST and GraphQL endpoints
+- the internal ID (field `_id`)
+<pre>
+{
+  "data": {
+    "createMetadata": {
+      "metadata": {
+        "id": "/metadata/4",
+        "_id": 4,
+        "entity": "blog_post"
+      }
+    }
+  }
+}
+</pre>
+</td></tr>
+</table>
+</details>
+
+### Init the source fields of your metadata
+
+
+
 ### Index content
 
 ### Search for additional content
