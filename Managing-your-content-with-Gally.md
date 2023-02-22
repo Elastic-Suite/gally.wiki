@@ -1110,9 +1110,95 @@ Just call the bulk API to those indices with the updated data.
 
 ### Using the API to search for products
 
-To search on products, you are supposed to use the **specialized search api 'products()'**.
+To search on products, you are supposed to use the **specialized GraphQl search api 'products()'**.
 
+Parameter                     | Details                                           
+------------------------------|-------------------------------------------------------------
+requestType                   | The identifier of the "request type" : in which context you are retrieving products. Could be `product_catalog` (catalog navigation) or `product_search` (fulltext search).
+localizedCatalog              | The code or id of the localized catalog you're searching on.
+currentPage                   | Current page
+pageSize                      | Page size
+currentCategoryId             | Indicates the current Category you are browsing. Mandatory for `product_catalog` requests.
+search                        | The text query to use for searching. Mandatory for `product_search` requests.
+sort                          | The field that should be used for sorting, with the selected direction (`asc` or `desc`)
 
+<details><summary>GraphQl</summary>
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td>
+<pre>
+query getProducts(
+    $requestType: ProductRequestTypeEnum!,
+    $localizedCatalog: String!,
+    $currentPage: Int,
+    $currentCategoryId: String,
+    $pageSize: Int,
+    $search: String,
+    $sort: ProductSortInput
+) {
+    products(
+        requestType: $requestType,
+        localizedCatalog: $localizedCatalog,
+        currentPage: $currentPage,
+        currentCategoryId: $currentCategoryId,
+        pageSize: $pageSize,
+        search: $search,
+        sort: $sort,
+        filter: {}
+    ) {
+		collection {
+			...on Product {
+				id 
+				sku 
+				name 
+				score 
+				image 
+				stock {
+					status
+				}
+				price {
+					price
+				}
+			}
+		}
+		paginationInfo {
+			lastPage
+                        itemsPerPage
+                        totalCount
+		}
+		sortInfo {
+			current {
+				field
+                                direction
+			}
+		}
+		aggregations {
+			field 
+			label 
+			type 
+			options {
+				count 
+				label 
+				value
+			}
+			hasMore
+		}
+	}
+}
+</pre></td></tr>
+<tr><td>Variables</td>
+<td><pre>
+{
+  "localizedCatalog": "1",
+  "requestType": "product_search",
+  "currentPage": 1,
+  "pageSize": 10,
+  "search": "scarf"
+}
+</pre></td></tr>
+</table>
+</details>
 
 ## Managing additional content
 
@@ -1198,3 +1284,92 @@ So repeat the steps for them :
 
 ### Search for additional content
 
+To search on additional content, you are supposed to use the **standardized GraphQl search api 'documents()'**.
+
+Parameter                     | Details                                           
+------------------------------|-------------------------------------------------------------
+requestType                   | The identifier of the "request type" : in which context you are retrieving products. Could be `product_catalog` (catalog navigation) or `product_search` (fulltext search).
+localizedCatalog              | The code or id of the localized catalog you're searching on.
+currentPage                   | Current page
+pageSize                      | Page size
+currentCategoryId             | Indicates the current Category you are browsing. Mandatory for `product_catalog` requests.
+search                        | The text query to use for searching. Mandatory for `product_search` requests.
+sort                          | The field that should be used for sorting, with the selected direction (`asc` or `desc`)
+
+<details><summary>GraphQl</summary>
+<table>
+<tr><td>URL</td><td>/graphql</td></tr>
+<tr><td>Method</td><td>POST</td></tr>
+<tr><td>Body</td><td>
+<pre>
+query getProducts(
+    $requestType: ProductRequestTypeEnum!,
+    $localizedCatalog: String!,
+    $currentPage: Int,
+    $currentCategoryId: String,
+    $pageSize: Int,
+    $search: String,
+    $sort: ProductSortInput
+) {
+    products(
+        requestType: $requestType,
+        localizedCatalog: $localizedCatalog,
+        currentPage: $currentPage,
+        currentCategoryId: $currentCategoryId,
+        pageSize: $pageSize,
+        search: $search,
+        sort: $sort,
+        filter: {}
+    ) {
+		collection {
+			...on Product {
+				id 
+				sku 
+				name 
+				score 
+				image 
+				stock {
+					status
+				}
+				price {
+					price
+				}
+			}
+		}
+		paginationInfo {
+			lastPage
+                        itemsPerPage
+                        totalCount
+		}
+		sortInfo {
+			current {
+				field
+                                direction
+			}
+		}
+		aggregations {
+			field 
+			label 
+			type 
+			options {
+				count 
+				label 
+				value
+			}
+			hasMore
+		}
+	}
+}
+</pre></td></tr>
+<tr><td>Variables</td>
+<td><pre>
+{
+  "localizedCatalog": "1",
+  "requestType": "product_search",
+  "currentPage": 1,
+  "pageSize": 10,
+  "search": "scarf"
+}
+</pre></td></tr>
+</table>
+</details>
