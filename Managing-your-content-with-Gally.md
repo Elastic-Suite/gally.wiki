@@ -1178,13 +1178,21 @@ mutation {
 
 As you could do for Products or Categories, you will have to define the source fields of your custom content type.
 
-[This is done the same way](#define-your-source-fields-and-their-options)
+[This is done the same way as for "product" or "category"](#define-your-source-fields-and-their-options)
 
 :warning: For additional metadata, you have to create one field that is named **id** which has the **integer** type. This field is mandatory because it's used internally as an unique identifier.
 
 ### Index content
 
+Once you're done with the data structure of your additional content types, you can proceed to index them.
 
+You can refer to the [Sync your catalog data](#sync-your-catalog-data) : this is exactly the same, except that you have to do this for your additional entity types.
+
+So repeat the steps for them : 
+
+- create index
+- bulk the data
+- install the index
 
 ### Search for additional content
 
