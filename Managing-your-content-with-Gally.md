@@ -1111,81 +1111,180 @@ Just call the bulk API to those indices with the updated data.
 ### Using the API to search for products
 
 To search on products, you are supposed to use the **specialized GraphQl search api 'products()'**.
+You can provide multiple arguments to precise your search :
 
-Parameter                     | Details                                           
-------------------------------|-------------------------------------------------------------
-requestType                   | The identifier of the "request type" : in which context you are retrieving products. Could be `product_catalog` (catalog navigation) or `product_search` (fulltext search).
-localizedCatalog              | The code or id of the localized catalog you're searching on.
-currentPage                   | Current page
-pageSize                      | Page size
-currentCategoryId             | Indicates the current Category you are browsing. Mandatory for `product_catalog` requests.
-search                        | The text query to use for searching. Mandatory for `product_search` requests.
-sort                          | The field that should be used for sorting, with the selected direction (`asc` or `desc`)
-filter                        | An array of filters to apply. The list of available filters is automatically generated according to the filterable source fields of the `product` metadata.
+| Query arguments   | Details                                                                                                                                                                                                    |
+|-------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| requestType       | The identifier of the "request type" : in which context you are retrieving products. Could be `product_catalog` (catalog navigation) or `product_search` (fulltext search).                                |
+| localizedCatalog  | The code or id of the localized catalog you're searching on.                                                                                                                                               |
+| currentPage       | Current page                                                                                                                                                                                               |
+| pageSize          | Page size                                                                                                                                                                                                  |
+| currentCategoryId | Indicates the current Category you are browsing. Mandatory for `product_catalog` requests.                                                                                                                 |
+| search            | The text query to use for fulltext searching. Mandatory for `product_search` requests.                                                                                                                     |
+| sort              | The field that should be used for sorting, with the selected direction (`asc` or `desc`)                                                                                                                   |
+| filter            | An array of filters to apply. The list of available filters is automatically generated according to the filterable source fields of the `product` metadata. You can find more details in the next section. |
 
-<details><summary>GraphQl</summary>
+This api can handle complexe filter with nested criteria. You can apply filter on a product field with this different operators:
+- `eq`: The product field value match exactly the filter value
+- `in`: The product field value is one of the filter values
+- `match`:
+- `exist`: If the filter value is true, the product field value should be defined. If the filter value is false, the product field value should not be defined.
+- `gt` (`gte`) : The product field value is greater (or equal) to the filter value 
+- `lt` (`lte`) : The product field value is lower (or equal) to the filter value 
+
+The filter operator depends on the type of the associated source field:
+
+| Source Field Type               | Filter type     | Available operator                               | Example                                                             |
+|---------------------------------|-----------------|--------------------------------------------------|---------------------------------------------------------------------|
+| text, keyword, reference, image | text            | `eq`, `in`, `match` and `exist`                  | `{ description: { match: "bags" } }`<br/>`{ sku: { eq: "mysku1" }}` |
+| int, float, date                | numeric         | `eq`, `in`, `gt`, `gte`, `lt`, `lte` and `exist` | `{ cost: { lte: 120 }}`                                             |
+| boolean                         | boolean         | `eq` and `exist`                                 | `{ is_active: { eq: true }}`                                        |
+| select                          | select          | `eq`, `in` and `exist`                           | `{ brand_value: { exist: true }}`                                   |
+| price                           | price           | `eq`, `in`, `gt`, `gte`, `lt`, `lte` and `exist` | `{ price__price: { gt: 50 }}`                                       |
+| stock                           | stock           | `eq` and `exist`                                 | `{ stock__status: { eq: true }}`                                    |
+| category                        | category        | `eq`                                             | `{ category__id: { eq: 1254 }}`                                     |
+| object                          | Not managed yet |                                                  |                                                                     |
+
+You can use multiple filters at once, the result will contain the products that match all the provided filters:
+```graphql
+filter: [
+  { description: { match: "bags" } }
+  { price__price: { gt: 50 }}
+  { category__id: { eq: 1254 }}
+]
+```
+
+If you want to create more complexe queries, you can use the `boolFilter`. This a special filter that can combine multiple filter with boolean logic. Its behavior is based on [elasticsearch boolean query](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-bool-query.html). This filter has its own special operator:
+- `_must`: Only the product matching the filters listed here will be in the result.
+- `_should`: The product matching this filters here will have a better score.
+- `_not`: The product matching the filters listed here will be excluded from the result.
+
+<details>
+  <summary>There is some examples</summary>
+
+  - You want to list the blue products if their price is greater than 50€ but you want to exclude product from the category 10:
+    ```
+    filter: [
+      {
+        boolFilter: {
+          _must: [
+            { color__value: { eq: "blue" } }
+            { price__price: { gt: 50.0 } }
+          ]
+          _not: [
+            { category__id: { eq: 10 } }
+          ]
+        } 
+      }
+    ]
+    ```
+  - You want to list product that are in the category "Bags" (with the id 4) or which contains "Bags" in their name:
+    ```
+    filter: [
+      {
+        boolFilter: {
+          _must: [
+            { 
+              boolFilter: {
+                _should: [
+                  { category__id: { eq: 4 } }
+                  { name: { match: "Bags" } }
+                ]
+              }
+            }
+          ]
+        } 
+      }
+    ]
+    ```
+</details>
+
+There is the list of the data you can ask the products search api :
+
+| Query fields                | Details                                                                                                                                                                                                               |
+|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **collection**              | **The list of the products matching your search.**                                                                                                                                                                    |
+| collection.*                | Source field of product to display in the response (eg: `id`, `name`, `price.price`).                                                                                                                                 |
+| **paginationInfo**          | **Usefull data to build pagination toolbar**                                                                                                                                                                          |  
+| paginationInfo.itemsPerPage | Maximum number of products in the current page.                                                                                                                                                                       |
+| paginationInfo.lastPage     | Last page with products.                                                                                                                                                                                              |
+| paginationInfo.totalCount   | Number of products matching your search.                                                                                                                                                                              |
+| **sortInfo**                | **Information about the current sort used for the product in result**                                                                                                                                                 |
+| sortInfo.current.field      | Current field used for sorting result.                                                                                                                                                                                |
+| sortInfo.current.direction  | Current sort direction used in result.                                                                                                                                                                                |
+| **aggregations**            | **List of aggregated data from the product in result**                                                                                                                                                                |
+| aggregations.field          | Source field code.                                                                                                                                                                                                    |
+| aggregations.label          | Source field label.                                                                                                                                                                                                   |
+| aggregations.count          | Number of products having a value for this source field.                                                                                                                                                              |
+| aggregations.type           | Type of the aggregation, can be `checkbox`, `slider`, `boolean` or `category`.                                                                                                                                        |
+| aggregations.hasMore        | You can configure by source field a limit of the number of elements to display in the aggregation. The default value is '10'. The `hasMore` boolean indicate if the aggregation has more value than the one displayed |
+| aggregations.options.label  | Label of the source field option.                                                                                                                                                                                     |
+| aggregations.options.value  | Value of the source field option.                                                                                                                                                                                     |
+| aggregations.options.count  | Number of products that match this source field option value.                                                                                                                                                         |
+
+<details><summary>Example GraphQl</summary>
 <table>
 <tr><td>URL</td><td>/graphql</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
 <tr><td>Body</td><td>
 <pre>
 query getProducts(
-    $requestType: ProductRequestTypeEnum!,
-    $localizedCatalog: String!,
-    $currentPage: Int,
-    $currentCategoryId: String,
-    $pageSize: Int,
-    $search: String,
-    $sort: ProductSortInput
+  $requestType: ProductRequestTypeEnum!,
+  $localizedCatalog: String!,
+  $currentPage: Int,
+  $currentCategoryId: String,
+  $pageSize: Int,
+  $search: String,
+  $sort: ProductSortInput
 ) {
-    products(
-        requestType: $requestType,
-        localizedCatalog: $localizedCatalog,
-        currentPage: $currentPage,
-        currentCategoryId: $currentCategoryId,
-        pageSize: $pageSize,
-        search: $search,
-        sort: $sort,
-        filter: {}
-    ) {
-		collection {
-			...on Product {
-				id 
-				sku 
-				name 
-				score 
-				image 
-				stock {
-					status
-				}
-				price {
-					price
-				}
-			}
-		}
-		paginationInfo {
-			lastPage
-                        itemsPerPage
-                        totalCount
-		}
-		sortInfo {
-			current {
-				field
-                                direction
-			}
-		}
-		aggregations {
-			field 
-			label 
-			type 
-			options {
-				count 
-				label 
-				value
-			}
-			hasMore
-		}
-	}
+  products(
+    requestType: $requestType,
+    localizedCatalog: $localizedCatalog,
+    currentPage: $currentPage,
+    currentCategoryId: $currentCategoryId,
+    pageSize: $pageSize,
+    search: $search,
+    sort: $sort,
+    filter: [
+      {
+        boolFilter: {
+          _must: [
+            { 
+              boolFilter: {
+                _should: [
+                  { category__id: { eq: 4 } }
+                  { name: { match: "Bags" } }
+                ]
+              }
+            }
+          ]
+        } 
+      }
+    ]
+  ) {
+    collection {
+      ...on Product {
+        id 
+        sku 
+        name 
+        score 
+        image 
+        stock { status }
+        price { price }
+      }
+    }
+    paginationInfo { lastPage itemsPerPage totalCount }
+    sortInfo {
+      current { field direction }
+    }
+    aggregations {
+      field 
+      label 
+      type 
+      options { count label value }
+      hasMore
+    }
+  }
 }
 </pre></td></tr>
 <tr><td>Variables</td>
@@ -1218,8 +1317,6 @@ To index additional content (pages, articles, blog posts, recipes, etc...) you n
   "entity": "blog_post"
 }</pre></td></tr> 
 <tr><td>Response</td><td>The created metadata, with IRI for later use</td></tr>
-</table>
-</details>
 </table>
 </details>
 
@@ -1286,77 +1383,166 @@ So repeat the steps for them :
 ### Search for additional content
 
 To search on additional content, you are supposed to use the **standardized GraphQl search api 'documents()'**.
+You can provide multiple arguments to precise your search :
 
-Parameter                     | Details                                           
-------------------------------|-------------------------------------------------------------
-entityType                    | The identifier of the metadata you're searching on.
-localizedCatalog              | The code or id of the localized catalog you're searching on.
-currentPage                   | Current page
-pageSize                      | Page size
-search                        | The text query to use for searching. Mandatory for fulltext requests.
-filter                        | A combination of filters on source fields that are filterables.
-sort                          | The field that should be used for sorting, with the selected direction (`asc` or `desc`)
+| Query arguments   | Details                                                                                                         |
+|-------------------|-----------------------------------------------------------------------------------------------------------------|
+| entityType        | The identifier of the metadata you're searching on.                                                             |
+| localizedCatalog  | The code or id of the localized catalog you're searching on.                                                    |
+| currentPage       | Current page                                                                                                    |
+| pageSize          | Page size                                                                                                       |
+| search            | The text query to use for searching. Mandatory for fulltext requests.                                           |
+| filter            | A combination of filters on source fields that are filterables. You can find more details in the next section.  |
+| sort              | The field that should be used for sorting, with the selected direction (`asc` or `desc`)                        |
 
-<details><summary>GraphQl</summary>
+This api can handle complexe filter with nested criteria. This is the different types of filter you can use:
+
+| Filter type | Available operator            | Example                                                   |
+|-------------|-------------------------------|-----------------------------------------------------------|
+| existFilter | None                          | `{ existFilter: { field: "description"}}`                 |
+| equalFilter | `eq` and `in`                 | `{ equalFilter: { field: "sku", eq: "mysku1" }}`          |
+| matchFilter | `match`                       | `{ matchFilter: { field: "description", match: "bags" }}` |
+| rangeFilter | `gt`, `gte`, `lt` and `lte`   | `{ rangeFilter: { field: "cost", lte: 120 }}`             |
+| boolFilter  | `_must`, `_should` and `_not` | See next section.                                         |
+
+You can use multiple filters at once, the result will contain the documents that match all the provided filters:
+```graphql
+filter: [
+  { equalFilter: { field: "sku", eq: "mysku1" }}
+  { matchFilter: { field: "description", match: "bags" }}
+  { rangeFilter: { field: "cost", lte: 120 }}
+]
+```
+
+If you want to create more complexe queries, you can use the `boolFilter`. This a special filter that can combine multiple filter with boolean logic. Its behavior is based on [elasticsearch boolean query](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-bool-query.html). This filter has its own special operator:
+- `_must`: Only the documents matching the filters listed here will be in the result.
+- `_should`: The documents matching this filters here will have a better score.
+- `_not`: The documents matching the filters listed here will be excluded from the result.
+
+<details>
+  <summary>There is some examples</summary>
+
+- You want to list the documents of color blue if their price is greater than 50€, but you want to exclude documents from the category 10:
+  ```
+  filter: [
+    {
+      boolFilter: {
+        _must: [
+          { equalFilter: { field: "color__value", eq: "blue" }}
+          { rangeFilter: { field: "price__price", gt: "50.0" }}
+        ]
+        _not: [
+          { equalFilter: { field: "category__id", eq: "10" }}
+        ]
+      } 
+    }
+  ]
+  ```
+- You want to list documents that are in the category "Bags" (with the id 4) or which contains "Bags" in their title:
+  ```
+  filter: [
+    {
+      boolFilter: {
+        _must: [
+          { 
+            boolFilter: {
+              _should: [
+                { equalFilter: { field: "category__id", eq: "4" }}
+                { equalFilter: { field: "title", eq: "Bags" }}
+              ]
+            }
+          }
+        ]
+      } 
+    }
+  ]
+  ```
+</details>
+
+There is the list of the data you can ask the documents search api :
+
+| Query fields                | Details                                                                                                                                                                      |
+|-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **collection**              | **The list of the documents matching your search.**                                                                                                                          |
+| collection.id               | Document id.                                                                                                                                                                 |
+| collection.data             | Document data (all source field values indexed in the elasticsearch document).                                                                                               |
+| collection.index            | Name of the index where the document come from.                                                                                                                              |
+| collection.score            | Score of the document for this query.                                                                                                                                        |
+| collection.source           | Document raw data as they were indexed in elasticsearch.                                                                                                                     |
+| **paginationInfo**          | **Usefull data to build pagination toolbar**                                                                                                                                 |  
+| paginationInfo.itemsPerPage | Maximum number of documents in the current page.                                                                                                                             |
+| paginationInfo.lastPage     | Last page with documents.                                                                                                                                                    |
+| paginationInfo.totalCount   | Number of documents matching your search.                                                                                                                                    |
+| **sortInfo**                | **Information about the current sort used for the documents in result**                                                                                                      |
+| sortInfo.current.field      | Current field used for sorting result.                                                                                                                                       |
+| sortInfo.current.direction  | Current sort direction used in result.                                                                                                                                       |
+| **aggregations**            | **List of aggregated data from the documents in result**                                                                                                                     |
+| aggregations.field          | Source field code.                                                                                                                                                           |
+| aggregations.label          | Source field label.                                                                                                                                                          |
+| aggregations.count          | Number of documents having a value for this source field.                                                                                                                    |
+| aggregations.type           | Type of the aggregation, can be `checkbox`, `slider`, `boolean` or `category`.                                                                                               |
+| aggregations.hasMore        | The limit of the number of elements to display in the aggregation is 10 by default. The `hasMore` boolean indicate if the aggregation has more value than the one displayed. |
+| aggregations.options.label  | Label of the source field option.                                                                                                                                            |
+| aggregations.options.value  | Value of the source field option.                                                                                                                                            |
+| aggregations.options.count  | Number of documents that match this source field option value.                                                                                                               |
+
+<details><summary>Example GraphQl</summary>
 <table>
 <tr><td>URL</td><td>/graphql</td></tr>
 <tr><td>Method</td><td>POST</td></tr>
 <tr><td>Body</td><td>
 <pre>
 query getDocuments(
-    $entityType: String!,
-    $localizedCatalog: String!,
-    $currentPage: Int,
-    $pageSize: Int,
-    $search: String,
-    $sort: SortInput
+  $entityType: String!,
+  $localizedCatalog: String!,
+  $currentPage: Int,
+  $pageSize: Int,
+  $search: String,
+  $sort: SortInput
 ) {
-    documents(
-        entityType: $entityType,
-        localizedCatalog: $localizedCatalog,
-        currentPage: $currentPage,
-        pageSize: $pageSize,
-        search: $search,
-        sort: $sort,
-        filter: {}
-    ) {
-		collection {
-			...on Document {
-				id 
-				score 
-				source
-			}
-		}
-		paginationInfo {
-			lastPage
-                        itemsPerPage
-                        totalCount
-		}
-		sortInfo {
-			current {
-				field
-                                direction
-			}
-		}
-		aggregations {
-			field 
-			label 
-			type 
-			options {
-				count 
-				label 
-				value
-			}
-			hasMore
-		}
-	}
+  documents(
+    entityType: $entityType,
+    localizedCatalog: $localizedCatalog,
+    currentPage: $currentPage,
+    pageSize: $pageSize,
+    search: $search,
+    sort: $sort,
+    filter: [
+      {
+        boolFilter: {
+          _must: [
+            { equalFilter: { field: "color.value", eq: "blue" }}
+            { rangeFilter: { field: "price.price", gt: "50.0" }}
+          ]
+          _not: [
+            { equalFilter: { field: "category.id", eq: "10" }}
+          ]
+        } 
+      }
+    ]
+  ) {
+    collection {
+      ...on Document { id data }
+    }
+    paginationInfo { lastPage itemsPerPage totalCount }
+    sortInfo {
+      current { field direction }
+    }
+    aggregations {
+      field 
+      label 
+      type 
+      options { count label value }
+      hasMore
+    }
+  }
 }
 </pre></td></tr>
 <tr><td>Variables</td>
 <td><pre>
 {
-  "localizedCatalog": "1",
   "entityType": "product",
+  "localizedCatalog": "1",
   "currentPage": 1,
   "pageSize": 10,
   "search": "scarf"
