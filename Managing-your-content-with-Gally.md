@@ -1550,3 +1550,92 @@ query getDocuments(
 </pre></td></tr>
 </table>
 </details>
+
+### Using the API to get autocomplete items
+The autocomplete feature can be fully managed by the front, to get products the [**standardized GraphQl search api 'products()'**](#using-the-api-to-search-for-products) can be called and to get any other entity the [**standardized GraphQl search api 'documents()'**](#search-for-additional-content) can be called.
+
+Find below an example to get products and categories in the same GraphQl query for the term 'Dress':
+
+```graphql
+query getAutoCompleteDocuments($requestType: ProductRequestTypeEnum!, $localizedCatalog: String!, $currentPage: Int, $currentCategoryId: String, $pageSize: Int, $search: String, $sort: ProductSortInput, $categoryEntityType: String!, $categoryLocalizedCatalog: String!, $categoryCurrentPage: Int, $categoryPageSize: Int, $categorySearch: String, $categorySort: SortInput) {
+  products: products(
+    requestType: $requestType
+    localizedCatalog: $localizedCatalog
+    currentPage: $currentPage
+    currentCategoryId: $currentCategoryId
+    pageSize: $pageSize
+    search: $search
+    sort: $sort
+    filter: null
+  ) {
+    collection {
+      ... on Product {
+        id
+        sku
+        name
+        score
+        image
+        stock {
+          status
+        }
+        price {
+          price
+        }
+      }
+    }
+    paginationInfo {
+      lastPage
+      itemsPerPage
+      totalCount
+    }
+    sortInfo {
+      current {
+        field
+        direction
+      }
+    }
+  }
+  categories: documents(
+    entityType: $categoryEntityType
+    localizedCatalog: $categoryLocalizedCatalog
+    currentPage: $categoryCurrentPage
+    pageSize: $categoryPageSize
+    search: $categorySearch
+    sort: $categorySort
+    filter: null
+  ) {
+    collection {
+      ... on Document {
+        id
+        score
+        source
+      }
+    }
+    paginationInfo {
+      lastPage
+      itemsPerPage
+      totalCount
+    }
+    sortInfo {
+      current {
+        field
+        direction
+      }
+    }
+  }
+}
+
+variables = {
+    "localizedCatalog": "com_en",
+    "requestType": "product_search",
+    "currentPage": 1,
+    "pageSize": 5,
+    "search": "dress",
+    "categoryEntityType": "category",
+    "categoryLocalizedCatalog": "com_en",
+    "categoryCurrentPage": 1,
+    "categoryPageSize": 5,
+    "categorySearch": "dress"
+}
+
+```
