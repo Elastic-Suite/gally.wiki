@@ -1630,12 +1630,12 @@ variables = {
     "requestType": "product_search",
     "currentPage": 1,
     "pageSize": 5,
-    "search": "dress",
+    "search": "Dress",
     "categoryEntityType": "category",
     "categoryLocalizedCatalog": "com_en",
     "categoryCurrentPage": 1,
     "categoryPageSize": 5,
-    "categorySearch": "dress"
+    "categorySearch": "Dress"
 }
 
 ```
