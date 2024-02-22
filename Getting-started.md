@@ -90,11 +90,11 @@ A GraphQL test client should be available at https://localhost/graphql/
 
 ## Requirements
 
-Premium bundles of Gally have [the same requirements of the standard Gally version](https://github.com/Elastic-Suite/gally/blob/master/INSTALL.md#requirements).
+Premium bundles of Gally have [the same requirements of the standard Gally version](https://github.com/Elastic-Suite/gally/wiki/Getting-started#requirements).
 
 ## Run the application with docker on dev environment
 
-1. [Install gally docker project](https://github.com/Elastic-Suite/gally/blob/master/INSTALL.md#run-the-application-with-docker-on-dev-environment)
+1. [Install gally docker project](https://github.com/Elastic-Suite/gally/wiki/Getting-started#run-the-application-with-docker-on-dev-environment)
 1. Add gally premium composer repository:
     ```shell
     make composer c="config repositories.gally-premium composer https://elasticsuite.repo.packagist.com/cop-ecommerce/"
