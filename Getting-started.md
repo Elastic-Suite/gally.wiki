@@ -127,4 +127,4 @@ Premium bundles of Gally have [the same requirements of the standard Gally versi
     COMPOSER_AUTH='{"http-basic": {"elasticsuite.repo.packagist.com": {"username": "token", "password": "XXX"}}}'
    ...
     ```
-1. [Install gally docker project on production](https://github.com/Elastic-Suite/gally/blob/master/INSTALL.md#run-the-application-with-docker-on-production)
+1. [Install gally docker project on production](https://github.com/Elastic-Suite/gally/wiki/Getting-started#run-the-application-with-docker-on-production)
