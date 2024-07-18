@@ -33,7 +33,7 @@ OR
 Add them via composer 
 
 ```composer config -d api repositories.elasticsuite composer https://elasticsuite.repo.packagist.com/yourcustomername/```
-```composer config -d api --auth [http-basic.elasticsuite.repo.packagist.com](http://http-basic.elasticsuite.repo.packagist.com/) yourcustomername yourpassword```
+```composer config -d api --auth http-basic.elasticsuite.repo.packagist.com yourcustomername yourpassword```
 ```composer require -d api gally/gally-premium```
 
 And commit the composer.json and composer.lock files.
