@@ -43,7 +43,7 @@ And commit the composer.json and composer.lock files.
 
 ```git push -u platform main```
 
-Check your deployment 
+## Check your deployment 
 
 ```platform url```
 
