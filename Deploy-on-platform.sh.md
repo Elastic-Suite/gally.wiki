@@ -41,6 +41,7 @@ Add them via composer
 And commit the auth.json, composer.json and composer.lock files.
 
 ```git add api/composer.lock api/composer.json api/auth.json api/symfony.lock api/config/bundles.php```
+
 ```git commit -m 'Adding Gally Premium packages'```
 
 ## Push on the platformsh remote
