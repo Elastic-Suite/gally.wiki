@@ -38,9 +38,9 @@ Add them via composer
 
 ```composer require -d api gally/gally-premium --ignore-platform-reqs --no-install --no-scripts```
 
-And commit the composer.json and composer.lock files.
+And commit the auth.json, composer.json and composer.lock files.
 
-```git add composer.json composer.lock```
+```git add api/composer.lock api/composer.json api/auth.json```
 ```git commit -m 'Adding Gally Premium packages'```
 
 ## Push on the platformsh remote
