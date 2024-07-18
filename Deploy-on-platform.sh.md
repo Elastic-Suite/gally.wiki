@@ -36,11 +36,11 @@ Add them via composer
 
 ```composer config -d api --auth http-basic.elasticsuite.repo.packagist.com yourcustomername yourpassword```
 
-```composer require -d api gally/gally-premium --ignore-platform-reqs --no-install --no-scripts```
+```composer require -d api gally/gally-premium --ignore-platform-reqs```
 
 And commit the auth.json, composer.json and composer.lock files.
 
-```git add api/composer.lock api/composer.json api/auth.json```
+```git add api/composer.lock api/composer.json api/auth.json api/symfony.lock api/config/bundles.php```
 ```git commit -m 'Adding Gally Premium packages'```
 
 ## Push on the platformsh remote
