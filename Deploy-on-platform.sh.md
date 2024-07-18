@@ -52,4 +52,16 @@ And commit the auth.json, composer.json and composer.lock files.
 
 ```platform url```
 
+# Create your Gally user
 
+First, connect on ssh to the "api" service on platform.sh
+
+```platform ssh```
+
+Then select "api" by inputing the proper number.
+
+And once you're connected to the SSH console, just create your Gally admin user : 
+
+```bin/console gally:user:create```
+
+You user should have the role : "ROLE_ADMIN"
