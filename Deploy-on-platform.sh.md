@@ -22,6 +22,11 @@ Set the platformsh remote
 
 ```platform project:set-remote <YOUR PSH PROJECT ID>```
 
+OR
+
+```git remote add platform <YOUR PSH PROJECT ID>@<YOUR PSH GIT REPO>```
+
+
 Push on the platformsh remote
 
 ```git push -u platform main```
