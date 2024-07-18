@@ -1,0 +1,22 @@
+# Create a platform.sh account
+
+First, head to https://console.platform.sh/ and create an account if you don't have one.
+
+The free testing of Platform.sh is suitable enough for testing Gally. Of course, we recommend purchasing a paid plan with them if you want to deploy into production.
+
+# Create a project on platform.sh
+
+Click on **New Project** then **Create from scratch**.
+
+Choose a project Name and a region to deploy, and then click on **Create project**
+
+# Init your project locally and follow the platform.sh guide
+
+Install the platformsh cli : https://docs.platform.sh/administration/cli.html#cli-command-line-interface
+
+Clone the Gally repository on your computer.
+
+```git clone git@github.com:Elastic-Suite/gally.git```
+
+
+
