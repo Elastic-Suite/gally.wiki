@@ -18,5 +18,16 @@ Clone the Gally repository on your computer.
 
 ```git clone git@github.com:Elastic-Suite/gally.git```
 
+Set the platformsh remote 
+
+```platform project:set-remote <YOUR PSH PROJECT ID>```
+
+Push on the platformsh remote
+
+```git push -u platform main```
+
+Check your deployment 
+
+```platform url```
 
 
