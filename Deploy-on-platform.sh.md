@@ -36,7 +36,7 @@ Add them via composer
 
 ```composer config -d api --auth http-basic.elasticsuite.repo.packagist.com yourcustomername yourpassword```
 
-```composer require -d api gally/gally-premium```
+```composer require -d api gally/gally-premium --ignore-platform-reqs --no-install --no-scripts```
 
 And commit the composer.json and composer.lock files.
 
