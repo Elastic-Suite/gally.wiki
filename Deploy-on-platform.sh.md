@@ -12,13 +12,15 @@ Choose a project Name and a region to deploy, and then click on **Create project
 
 # Init your project locally and follow the platform.sh guide
 
-Install the platformsh cli : https://docs.platform.sh/administration/cli.html#cli-command-line-interface
+## Install the platformsh cli 
 
-Clone the Gally repository on your computer.
+Documentation for installing platformsh cli can be found here : https://docs.platform.sh/administration/cli.html#cli-command-line-interface
+
+## Clone the Gally repository on your computer.
 
 ```git clone git@github.com:Elastic-Suite/gally.git```
 
-Set the platformsh remote 
+## Set the platformsh remote 
 
 ```platform project:set-remote <YOUR PSH PROJECT ID>```
 
@@ -26,8 +28,18 @@ OR
 
 ```git remote add platform <YOUR PSH PROJECT ID>@<YOUR PSH GIT REPO>```
 
+## Optional step : Add the Gally Premium modules (if you have access to it)
 
-Push on the platformsh remote
+Add them via composer 
+
+```cd api && composer require gally/gally-premium && cd ..```
+
+And commit the composer.json and composer.lock files.
+
+```git add composer.json composer.lock```
+```git commit -m 'Adding Gally Premium packages'```
+
+## Push on the platformsh remote
 
 ```git push -u platform main```
 
