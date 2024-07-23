@@ -36,7 +36,7 @@ OR
 git remote add platform <YOUR PSH PROJECT ID>@<YOUR PSH GIT REPO>
 ```
 
-### Optional step Add the Gally Premium bundles (if you have access to it)
+### Optional step : Add the Gally Premium bundles (if you have access to it)
 
 ```composer config -d api repositories.elasticsuite composer https://elasticsuite.repo.packagist.com/yourcustomername/```
 
