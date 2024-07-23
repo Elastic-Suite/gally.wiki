@@ -65,3 +65,7 @@ And once you're connected to the SSH console, just create your Gally admin user 
 ```bin/console gally:user:create```
 
 You user should have the role : "ROLE_ADMIN"
+
+# Initialize the default catalog structure
+
+```php bin/console hautelook:fixtures:load```
