@@ -20,7 +20,9 @@ Documentation for installing platformsh cli can be found here : https://docs.pla
 
 If you are starting from scratch and you just want to deploy quickly, simply clone the Gally repository : 
 
-```git clone git@github.com:Elastic-Suite/gally.git```
+```
+git clone git@github.com:Elastic-Suite/gally.git
+```
 
 **Optional** : If you plan to develop on Gally locally before deploying, refer to the [guide to install the project locally](Getting-started#run-the-application-with-docker-on-dev-environment)
 
@@ -38,24 +40,28 @@ git remote add platform <YOUR PSH PROJECT ID>@<YOUR PSH GIT REPO>
 
 ### Optional step : Add the Gally Premium bundles (if you have access to it)
 
-```composer config -d api repositories.elasticsuite composer https://elasticsuite.repo.packagist.com/yourcustomername/```
+If you are a Gally Premium users, you've been provided with credentials that we will refer now to as **"yourcustomername"** and **"yourpassword"**.
 
-```composer config -d api --auth http-basic.elasticsuite.repo.packagist.com <Your Gally Premium Username> <Your Gally Premium Password>```
 
-```composer require -d api gally/gally-premium --ignore-platform-reqs```
+```
+composer config -d api repositories.elasticsuite composer https://elasticsuite.repo.packagist.com/yourcustomername/
+composer config -d api --auth http-basic.elasticsuite.repo.packagist.com yourcustomername yourpassword
+composer require -d api gally/gally-premium --ignore-platform-reqs
+```
 
 And commit the composer.json, composer.lock, symfony bundle and symfony lock files.
 
-```git add api/composer.lock api/composer.json api/symfony.lock api/config/bundles.php```
-
-```git commit -m 'Adding Gally Premium packages'```
+```
+git add api/composer.lock api/composer.json api/symfony.lock api/config/bundles.php
+git commit -m 'Adding Gally Premium packages'
+```
 
 For security purposes, we don't recommend to commit the auth.json file but instead to store your composer credentials in a platform.sh env var :
 
 ```
 platform variable:create --level project --name env:COMPOSER_AUTH \
   --json true --visible-runtime false --sensitive true --visible-build true \
-  --value '{"http-basic": {"elasticsuite.repo.packagist.com": {"username": "<Your Gally Premium Username>", "password": "<Your Gally Oremium Password>"}}}'
+  --value '{"http-basic": {"elasticsuite.repo.packagist.com": {"username": "<yourcustomername>", "password": "<yourpassword>"}}}'
 ```
 
 ## Deploy
@@ -64,7 +70,9 @@ platform variable:create --level project --name env:COMPOSER_AUTH \
 
 ```
 platform environment:push --target main
+```
 OR
+```
 git push -u platform main
 ```
 
