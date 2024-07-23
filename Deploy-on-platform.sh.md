@@ -98,8 +98,12 @@ git push -u platform main
   bin/console hautelook:fixtures:load
   ```
 
-Check your deployment
+### Check your deployment
+
+You will be able to get your Gally instance url with the following command.
 
 ```
 platform url
 ```
+
+Then head into the `/login` page to access the Gally Back Office.
