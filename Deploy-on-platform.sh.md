@@ -1,5 +1,3 @@
-# Deploy on platform.sh
-
 ## Prerequisites
 
 ### Create a platform.sh account
