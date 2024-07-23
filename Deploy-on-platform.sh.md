@@ -68,4 +68,4 @@ You user should have the role : "ROLE_ADMIN"
 
 # Initialize the default catalog structure
 
-```php bin/console hautelook:fixtures:load```
+```bin/console hautelook:fixtures:load```
