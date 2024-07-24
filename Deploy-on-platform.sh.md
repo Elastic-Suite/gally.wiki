@@ -60,7 +60,7 @@ For security purposes, we don't recommend to commit the auth.json file but inste
 ```
 platform variable:create --level project --name env:COMPOSER_AUTH \
   --json true --visible-runtime false --sensitive true --visible-build true \
-  --value '{"http-basic": {"elasticsuite.repo.packagist.com": {"username": "<yourcustomername>", "password": "<yourpassword>"}}}'
+  --value '{"http-basic": {"elasticsuite.repo.packagist.com": {"username": "token", "password": "<yourToken>"}}}'
 ```
 
 ## Deploy
