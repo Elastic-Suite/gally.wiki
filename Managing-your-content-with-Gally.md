@@ -710,10 +710,6 @@ Then, bulk your data into this newly created index :
 </table>
 </details>
 
-<details><summary>GraphQl</summary>
-
-</details>
-
 The bulk Api is intended to be used with batches of items. You'll probably be willing to call it in a loop that is parsing your whole catalog and call it as much time as needed.
 
 ##### Bulk format
@@ -1062,7 +1058,7 @@ You can get the current live index by calling the indices API :
 <details><summary>REST</summary>
 
 <table>
-<tr><td>URL</td><td>/indices</td></tr>
+<tr><td>URL</td><td>/index_documents</td></tr>
 <tr><td>Method</td><td>GET</td></tr>
 <tr><td>Response</td><td><pre>  "hydra:member": [
     {
@@ -1096,10 +1092,6 @@ You can get the current live index by calling the indices API :
       "status": "live"
     },.... </pre></td></tr>
 </table>
-</details>
-
-<details><summary>GraphQl</summary>
-
 </details>
 
 The index (or indices) that has **status:live** and **entityType:product** are the ones that you want to index your modified data into.
