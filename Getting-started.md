@@ -31,11 +31,16 @@ In order to run Gally, you will need:
     - copy the sources into the containers and configure their services
     - build the frontend NodeJS/React application
     - install the Gally database
-5. Add Gally sample data (catalogs made out of products and categories) : `make fixtures_load`
-    - answer “yes” to the first question
-    - answer “y” to the second question
-6. Create a new admin account with: `make sf c=gally:user:create` (available roles are `ROLE_ADMIN` and `ROLE_CONTRIBUTOR`)
-7. Wait a few minutes for the frontend application to be build (see I have a blank page on https://localhost/)
+5. Add Gally sample data (catalogs made out of products and categories) :
+    - Add composer package "gally/gally-sample-data package" `make composer c="require gally/gally-sample-data:[REQUIRED_VERSION]"`
+    - Run sample data command `make fixtures_load`
+      - answer “yes” to the first question
+      - answer “yes” to the second question
+
+6. Use/Create a admin account
+   - If you added sample data you can use the default user to login on Gally (email: `admin@example.com`, password: `apassword`)
+   - **Optional** Create a new user with `make sf c=gally:user:create` (available roles are `ROLE_ADMIN` and `ROLE_CONTRIBUTOR`)
+7. Wait a few minutes for the frontend application to be build (see I have a blank page on https://gally.localhost/)
 
 ### Add premium bundles
 
@@ -58,7 +63,7 @@ In order to run Gally, you will need:
 1. Run premium migration `make migrate`
 1. Add Gally sample data (catalogs made out of products and categories) : `make fixtures_load` (⚠️ this will reset your development env database)
     - answer “yes” to the first question
-    - answer “y” to the second question
+    - answer “yes” to the second question
 1. Clean caches `make cc`, `make varnish_flush` and clean your browser cache
 1. Commit the changes of the updated files:
    ```
@@ -70,16 +75,16 @@ In order to run Gally, you will need:
 
 ### Gally urls
 
-* Back-office: https://localhost/
+* Back-office: https://gally.localhost/
 
   The back-office per se is protected by a login screen.
   Use the credentials defined at the step 6 (“Create a new admin account”) to access it. After logging in, the user is redirected to the “Settings” dashboard which displays information about the application data: catalogs and locales which act both as search scopes and product and categories containers.
   > <img src="static/login-screen.png" alt="Gally login screen" width="400"/> <img src="static/settings.png" alt="Gally settings screen" width="400"/>
-* Swagger (Rest API documentation): https://localhost/docs
+* Swagger (Rest API documentation): https://gally.localhost/api/docs
   > <img src="static/swagger.png" alt="Gally swagger" width="400"/>
-* GraphQL client: https://localhost/graphql/
+* GraphQL client: https://gally.localhost/api/graphql/
   > <img src="static/graphiql.png" alt="Gally example app" width="400"/>
-* Example app: https://localhost/example/index.html
+* Example app: https://gally.localhost/example/index.html
 
   It is a frontend application which uses the Gally GraphQL and Rest APIs to provide search and navigation features into the sample data catalogs and categories.
 
