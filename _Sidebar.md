@@ -11,4 +11,5 @@
 **3. Deploy on production**
   - [Deploy on bare metal server](Deploy-bare-metal)
   - [Deploy on platform.sh](Deploy-on-platform.sh)
+  - [Deploy without docker](Deploy-without-docker)
 
