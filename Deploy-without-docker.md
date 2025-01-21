@@ -169,7 +169,7 @@ bin/console gally:vector-search:upload-model
 bin/console hautelook:fixture:load
 bin/console doctrine:fixture:load --append
 
-cd /var/gally/front
+cd /var/www/gally/front
 yarn install --frozen-lockfile --network-timeout 120000
 yarn cache clean
 yarn build
