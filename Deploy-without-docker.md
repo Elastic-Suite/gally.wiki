@@ -49,7 +49,7 @@ In order to be able to search vector search request, you will need at least two 
 - one node `ml` node
 So you will need to repeat the following steps on two different servers or configure two different services on your server.
 
-Install opensearch 16 and the plugins `analysis-icu` and `analysis-phonetic`:
+Install opensearch 2.16 and the plugins `analysis-icu` and `analysis-phonetic`:
 ```shell
 apt-get install -y openssl libssl3 opensearch=2.16.0
 /usr/share/opensearch/bin/opensearch-plugin install analysis-icu
