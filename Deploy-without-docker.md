@@ -23,7 +23,7 @@ It is up to you to deploy these services on a single server or on multiple one a
 
 ## Databases
 
-### PostgreSSQL & Redis
+### PostgreSQL & Redis
 
 Install redis and postgresql (v16) packages and enable the services:
 ```shell
