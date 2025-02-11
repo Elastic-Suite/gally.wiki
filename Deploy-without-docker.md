@@ -107,16 +107,13 @@ Place your SSL certificate in `/etc/nginx/certs/live/[Your server name]/fullchai
 
 Enable & start the services.
 
-Your webserver should be well configured at this point, you check all the required service status with this command:
-```shell
-systemctl list-units --type service -q gally-next.service php8.3-fpm.service varnish.service nginx.service
-```
+Your webserver should be well configured at this point.
 
 -----
 
 ## Deployment
 
-Update your gally sources in `/var/www/gally`
+Update your gally sources in `/var/www/gally`.
 
 Define env var or update the `.env` file with value that match your architecture.
 [There is an example](config_files/without_docker/.env) of an `.env` for a gally with every service on the same server (except OpenSearch)
@@ -131,9 +128,9 @@ composer run-script --no-dev post-install-cmd
 
 bin/console lexik:jwt:generate-keypair --skip-if-exists
 bin/console doctrine:migrations:migrate --no-interaction --all-or-nothing
-bin/console gally:vector-search:upload-model
+bin/console gally:vector-search:upload-model # If gally premium bundles are installed
 bin/console hautelook:fixture:load
-bin/console doctrine:fixture:load --append
+bin/console gally:user:create
 
 cd /var/www/gally/front
 yarn install --frozen-lockfile --network-timeout 120000
