@@ -90,7 +90,7 @@ Enable & start the services.
 
 ### NodeJs
 
-Install nodejs 16 and npm 8.
+Install nodejs 16, npm 8 and yarn.
 
 Create a `gally-next` systemd service by creating the file `/etc/systemd/system/gally-next.service` with [this content](config_files/without_docker/gally-next.service)
 
