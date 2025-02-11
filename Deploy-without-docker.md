@@ -25,12 +25,7 @@ It is up to you to deploy these services on a single server or on multiple one a
 
 ### PostgreSQL & Redis
 
-Install redis and postgresql (v16) packages and enable the services:
-```shell
-apt-get install -y redis postgresql-16
-systemctl enable postgresql redis-server
-systemctl start postgresql redis-server
-```
+Install redis 6 and postgresql 16 packages and enable the services in your system.
 
 Then you should create the default user and database in postgres :
 ```shell
@@ -49,12 +44,7 @@ In order to be able to search vector search request, you will need at least two 
 - one node `ml` node
 So you will need to repeat the following steps on two different servers or configure two different services on your server.
 
-Install opensearch 2.16 and the plugins `analysis-icu` and `analysis-phonetic`:
-```shell
-apt-get install -y openssl libssl3 opensearch=2.16.0
-/usr/share/opensearch/bin/opensearch-plugin install analysis-icu
-/usr/share/opensearch/bin/opensearch-plugin install analysis-phonetic
-```
+Install opensearch 2.18 and the plugins `analysis-icu` and `analysis-phonetic`. You'll also need openssl libssl3 libs for security plugin of opensearch.
 
 Get the configuration according to the node you are configuring and put it in `/etc/opensearch/opensearch.yml`:
 - [Data node configuration](config_files/without_docker/opensearch.yml)
@@ -66,11 +56,7 @@ Adapt the value of the following config according to your architecture and your 
 - cluster.initial_cluster_manager_nodes
 - plugins.security
 
-Then enable the service:
-```shell
-systemctl enable opensearch
-systemctl start opensearch
-```
+Then enable the services on your system.
 
 ---
 
@@ -80,12 +66,16 @@ Deploy the gally sources in your server, the following step will assume that gal
 
 ### Php & Php-fpm
 
-Install php and all required extension:
-```shell
-apt-get install -y php8.3 \
-php8.3-apcu php8.3-dom php8.3-curl php8.3-intl php8.3-mbstring php8.3-opcache php8.3-pgsql php8.3-redis php8.3-zip \
-php8.3-fpm \
-composer
+Install php 8.3 and all required extension
+* curl
+* dom
+* fpm
+* intl
+* mbstring
+* opcache 
+* pgsql 
+* redis 
+* zip
 ```
 
 Copy this [FPM configuration file](config_files/without_docker/app.ini) in /etc/php/8.3/mods-available/
