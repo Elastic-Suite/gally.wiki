@@ -39,7 +39,7 @@ CREATE DATABASE api;
 
 ### Opensearch
 
-In order to be able to search vector search request, you will need at least two nodes in your opensearch cluster.
+In order to be able to use vector search request (gally premium), you will need at least two nodes in your opensearch cluster.
 - one node `data` node
 - one node `ml` node
 So you will need to repeat the following steps on two different servers or configure two different services on your server.
@@ -76,7 +76,6 @@ Install php 8.3 and all required extension
 * pgsql 
 * redis 
 * zip
-```
 
 Copy this [FPM configuration file](config_files/without_docker/app.ini) in /etc/php/8.3/mods-available/
 (adapt the `opcache.preload` according to your source location)
@@ -87,49 +86,26 @@ ln -s /etc/php/8.3/mods-available/app.ini /etc/php/8.3/fpm/conf.d/app.ini
 ln -s /etc/php/8.3/mods-available/app.ini /etc/php/8.3/cli/conf.d/app.ini
 ```
 
-Enable & start the service
-```shell
-systemctl enable php8.3-fpm
-systemctl start php8.3-fpm
-```
+Enable & start the services.
 
 ### NodeJs
 
-Install nodejs and npm
-```shell
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-nvm install 16
-npm install -g yarn
-useradd node
-```
+Install nodejs 16 and npm 8.
 
 Create a `gally-next` systemd service by creating the file `/etc/systemd/system/gally-next.service` with [this content](config_files/without_docker/gally-next.service)
 
-Enable & start the service
-```shell
-systemctl enable gally-next
-systemctl start gally-next
-```
+Enable & start the services
 
 ### Nginx & Varnish
 
-Install nginx and varnish
-```shell
-apt-get install -y openssl nginx varnish
-```
+Install nginx 1.26 and varnish 7.
 
 Update your varnish vcl (`/etc/varnish/default.vcl`) according to [this example](config_files/without_docker/default.vcl)
 Update your nginx configuration (`/etc/nginx/sites-enabled/default`) according to [this example](config_files/without_docker/nginx-site.conf)
 
 Place your SSL certificate in `/etc/nginx/certs/live/[Your server name]/fullchain.pem` and the key in `/etc/nginx/certs/live/[Your server name]/privkey.pem`
 
-Enable & start the services
-```shell
-systemctl enable varnish nginx
-systemctl start varnish nginx
-```
+Enable & start the services.
 
 Your webserver should be well configured at this point, you check all the required service status with this command:
 ```shell
