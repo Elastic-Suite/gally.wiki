@@ -9,7 +9,7 @@ Gally architecture is composed of 7 services:
     - PostgreSQL
     - Opensearch
     - Redis
-- 2 webservice
+- 2 webservices
     - Php-fpm
     - NodeJs
 - 1 Full page cache
