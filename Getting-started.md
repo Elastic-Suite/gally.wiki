@@ -9,8 +9,6 @@ In order to run Gally, you will need:
 
 ## Run the application with docker on dev environment
 
-### Run the application with docker on dev environment
-
 1. Fork the repository https://github.com/Elastic-Suite/gally
 1. Clone your repository: `git clone git@github.com:USERNAME/gally.git`
 1. Go in the project directory: `cd gally`
@@ -39,7 +37,7 @@ In order to run Gally, you will need:
    - **Optional** Create a new user with `make sf c=gally:user:create` (available roles are `ROLE_ADMIN` and `ROLE_CONTRIBUTOR`)
 1. Wait a few minutes for the frontend application to be build (see I have a blank page on https://gally.localhost/)
 
-### Add premium bundles
+## Add premium bundles
 
 1. Get your personal gally premium composer credentials
 1. Choose the version that match your gally standard version (use the same version for premium bundles)
@@ -70,7 +68,7 @@ In order to run Gally, you will need:
    api/symfony.lock
    ```
 
-### Gally urls
+## Gally urls
 
 * Back-office: https://gally.localhost/
 
