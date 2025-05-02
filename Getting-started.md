@@ -9,13 +9,6 @@ In order to run Gally, you will need:
 
 ## Run the application with docker on dev environment
 
-### Local env requirements
-In order to run Gally, you will need:
-
-- Configure custom HTTP/HTTPS port 
-- Disable/Shutdown any local service running on a concurrent exposed port of the application services
-    - 80/tcp (HTTP), 443/tcp (HTTPS): Apache, Nginx or any HTTP running server
-
 ### Run the application with docker on dev environment
 
 1. Fork the repository https://github.com/Elastic-Suite/gally
