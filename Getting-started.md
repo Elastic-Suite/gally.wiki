@@ -25,22 +25,23 @@ In order to run Gally, you will need:
 1. Fork the repository https://github.com/Elastic-Suite/gally
 2. Clone your repository: `git clone git@github.com:USERNAME/gally.git`
 3. Go in the project directory: `cd gally`
-4. Build and run the application: `make up`
+4. Checkout the version you want to use: `git checkout v2.1.0`
+5. Build and run the application: `make up`
    This command
     - build the docker images, containers and volumes containers
     - copy the sources into the containers and configure their services
     - build the frontend NodeJS/React application
     - install the Gally database
-5. [Optional] Add Gally sample data (catalogs made out of products and categories) :
+6. [Optional] Add Gally sample data (catalogs made out of products and categories) :
     - Add composer package "gally/gally-sample-data package" `make composer c="require gally/gally-sample-data:[REQUIRED_VERSION]"`
-6. Run fixtures:
+7. Run fixtures:
     - Run sample data command `make fixtures_load`
       - answer “yes” to the first question
       - answer “yes” to the second question
-7. Use/Create a admin account
+8. Use/Create a admin account
    - If you added sample data you can use the default user to login on Gally (email: `admin@example.com`, password: `apassword`)
    - **Optional** Create a new user with `make sf c=gally:user:create` (available roles are `ROLE_ADMIN` and `ROLE_CONTRIBUTOR`)
-8. Wait a few minutes for the frontend application to be build (see I have a blank page on https://gally.localhost/)
+9. Wait a few minutes for the frontend application to be build (see I have a blank page on https://gally.localhost/)
 
 ### Add premium bundles
 
