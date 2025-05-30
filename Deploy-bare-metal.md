@@ -24,7 +24,7 @@
    ```
 5. Install the application (Only on the first deployment):
    ```shell
-   docker compose -f compose.yml run --rm php bin/console lexik:jwt:generate-keypair
+   docker compose -f compose.yml exec php bin/console lexik:jwt:generate-keypair
    docker compose -f compose.yml exec php bin/console hautelook:fixtures:load
    ```
 6. Create a new admin account (available roles are `ROLE_ADMIN` and `ROLE_CONTRIBUTOR`):
