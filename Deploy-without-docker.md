@@ -129,7 +129,6 @@ composer run-script --no-dev post-install-cmd
 bin/console lexik:jwt:generate-keypair --skip-if-exists
 bin/console doctrine:migrations:migrate --no-interaction --all-or-nothing
 bin/console gally:vector-search:upload-model # If gally premium bundles are installed
-bin/console hautelook:fixture:load
 bin/console gally:user:create
 
 cd /var/www/gally/front
