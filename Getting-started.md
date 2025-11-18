@@ -30,8 +30,7 @@ In order to run Gally, you will need:
     - Add composer package "gally/gally-sample-data package" `make composer c="require gally/gally-sample-data:[REQUIRED_VERSION]"`
 1. Run fixtures:
     - Run sample data command `make fixtures_load`
-      - answer “yes” to the first question
-      - answer “yes” to the second question
+    - answer “yes” to the question
 1. Use/Create a admin account
    - If you added sample data you can use the default user to login on Gally (email: `admin@example.com`, password: `apassword`)
    - **Optional** Create a new user with `make sf c=gally:user:create` (available roles are `ROLE_ADMIN` and `ROLE_CONTRIBUTOR`)
@@ -57,8 +56,7 @@ In order to run Gally, you will need:
    ```
 1. Run premium migration `make migrate`
 1. Add Gally sample data (catalogs made out of products and categories) : `make fixtures_load` (⚠️ this will reset your development env database)
-    - answer “yes” to the first question
-    - answer “yes” to the second question
+    - answer “yes” to the question
 1. Clean caches `make cc`, `make varnish_flush` and clean your browser cache
 1. Commit the changes of the updated files:
    ```
