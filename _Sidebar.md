@@ -4,6 +4,7 @@
   - [Add Gally Premium Bundles](Getting-started#add-premium-bundles)
   - [Access local instance](Getting-started#gally-urls)
 
+
 **2. Managing your content**
   - [Data structure](Managing-your-content-with-Gally#gally-data-structure)
   - [Authentication](Managing-your-content-with-Gally#authentication)
