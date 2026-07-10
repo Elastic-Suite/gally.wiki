@@ -1227,6 +1227,7 @@ The required data for a category document are :
 - level
 - path (ids of all parent categories separated by "/")
 
+⚠️ For a given catalog, only **one** category may have a `null` (or missing) `parent_id` : the root category. Indexing more than one root category for the same catalog will make the index installation fail.
 
 <details><summary>Example of a full category document</summary>
 
